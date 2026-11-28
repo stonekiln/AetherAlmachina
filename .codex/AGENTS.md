@@ -59,6 +59,40 @@
 - `LifecycleEventHub`はRootと各LifetimeObjectに自動登録される。Release要求はRegisterPooledで生成した個体をプールへ返し、それ以外は最終破棄する。Destroy要求は最終破棄、Spawn要求は既存ファクトリーの実行を行う。プールは親スコープとファクトリーごとに分け、空なら新規生成する。詳細は `Docs/Pooling.md` を参照する。
 - ActivePoint、BindPoint、EndPoint、resolver.Bindは廃止。詳細と使用例は `Docs/Lifecycle.md` を参照する。
 
+## C# の波括弧（制御文のネスト）
+
+規則の正本は共有リポジトリ stonekiln/DIVFactorAIWorkSpace の `AGENTS.md`「C# の波括弧（制御文のネスト）」（2026-11-28 にフォルノが決定、記録 claude-0011）。ここには要点だけ写す。食い違ったら正本に合わせる。
+
+- 制御文（`if`・`else if`・`else`・`for`・`foreach`・`while`・`do`・`using`・`lock`・`switch`）の本体に別の制御文が入る（ネストする）場合、**外側は波括弧を必ず付け、本体を改行する。** ネストした制御文の外側の波括弧省略は禁止。
+- 内側の制御文は、本体が1文なら波括弧を省略してよい。本体が複数の文、または内側がさらに制御文を含む場合は、その内側も「外側」にあたるので波括弧を付ける。
+- ネストでない1段の制御文は、波括弧を付けることを推奨する。省略してよいのは本体が1文のときで、1行に収めるか、本体を次の行に1段字下げする。
+- `else if` はネストに数えない。ラムダ式・ローカル関数の本体は別の本体とみなし、外側の制御文のネストに数えない。
+- 既存コードは触った範囲で規則に合わせる。範囲外の書式直しだけの変更は、利用者から頼まれない限り混ぜない。
+
+```csharp
+// 悪い例: 外側の foreach が波括弧なしで if を含む（禁止）
+foreach (string path in imported)
+    if (path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
+        externalChange |= !WrittenPrefabs.Remove(path);
+
+// 良い例: 外側に波括弧を付け、内側は1文なので省略してよい（413933f の書き方）
+foreach (string path in imported)
+{
+    if (path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
+        externalChange |= !WrittenPrefabs.Remove(path);
+}
+
+// 良い例: 内側が複数の文なら内側にも波括弧を付ける
+foreach (MonoBehaviour component in metadata.Components)
+{
+    if (component)
+    {
+        EditorGUILayout.ObjectField(component.GetType().Name, component, typeof(MonoBehaviour), true);
+        EditorGUILayout.LabelField("  " + contracts, EditorStyles.wordWrappedLabel);
+    }
+}
+```
+
 ## 既存コードを変更・レビューするときの注意
 
 1.  既存の DIVFactor の流れを崩さない。新しい Singleton や static 状態を増やす前に、既存の EventPort + DI で表現できないか確認する。
