@@ -23,14 +23,19 @@ namespace DIVFactor.Lifetime
         internal void SetVisible(bool visible)
         {
             foreach (GameObject ownedObject in objects)
+            {
                 if (ownedObject && ownedObject.activeSelf != visible) ownedObject.SetActive(visible);
+            }
         }
 
         public void Dispose()
         {
             if (disposed) return;
             disposed = true;
-            foreach (GameObject ownedObject in objects) if (ownedObject) UnityEngine.Object.Destroy(ownedObject);
+            foreach (GameObject ownedObject in objects)
+            {
+                if (ownedObject) UnityEngine.Object.Destroy(ownedObject);
+            }
             objects.Clear();
         }
     }

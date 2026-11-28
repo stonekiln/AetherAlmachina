@@ -67,8 +67,10 @@ namespace DIVFactor.Mold
             if (path != path.Trim() || path.StartsWith("/") || path.EndsWith("/") || path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException("Moldパスは拡張子なしの相対パスにしてください: " + path);
             foreach (string segment in path.Split('/'))
+            {
                 if (segment.Length == 0 || segment == "." || segment == ".." || segment.IndexOfAny(new[] { ':', '*', '?', '"', '<', '>', '|' }) >= 0)
                     throw new ArgumentException("不正なMoldパス: " + path);
+            }
             return path;
         }
     }

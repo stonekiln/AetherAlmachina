@@ -12,10 +12,8 @@ namespace DIVFactor.Pooling
 
         public static LifetimeArguments Create() => new();
         public static LifetimeArguments Create<T>(T value) => new LifetimeArguments().Add(value);
-        public static LifetimeArguments Create<T1, T2>(T1 first, T2 second)
-            => new LifetimeArguments().Add(first).Add(second);
-        public static LifetimeArguments Create<T1, T2, T3>(T1 first, T2 second, T3 third)
-            => new LifetimeArguments().Add(first).Add(second).Add(third);
+        public static LifetimeArguments Create<T1, T2>(T1 first, T2 second) => new LifetimeArguments().Add(first).Add(second);
+        public static LifetimeArguments Create<T1, T2, T3>(T1 first, T2 second, T3 third) => new LifetimeArguments().Add(first).Add(second).Add(third);
 
         LifetimeArguments Add<T>(T value)
         {
@@ -42,10 +40,11 @@ namespace DIVFactor.Pooling
             if (arguments.Count != next.arguments.Count)
                 throw new ArgumentException("ファクトリー引数の組み合わせが異なります。", nameof(next));
             foreach (Type argumentType in arguments.Keys)
+            {
                 if (!next.arguments.ContainsKey(argumentType))
                     throw new ArgumentException($"ファクトリー引数 {argumentType} がありません。", nameof(next));
-            foreach (KeyValuePair<Type, IArgument> argument in arguments)
-                argument.Value.CopyFrom(next.arguments[argument.Key]);
+            }
+            foreach (KeyValuePair<Type, IArgument> argument in arguments) argument.Value.CopyFrom(next.arguments[argument.Key]);
         }
 
         public void Clear()
@@ -65,8 +64,7 @@ namespace DIVFactor.Pooling
             T value;
             internal Argument(T value) => this.value = value;
             // アクセサーだけをTransientにする。固定のサービスのLifetimeは変更しない。
-            public void Register(IContainerBuilder builder)
-                => builder.Register<T>(_ => value, VContainer.Lifetime.Transient);
+            public void Register(IContainerBuilder builder) => builder.Register<T>(_ => value, VContainer.Lifetime.Transient);
             public void CopyFrom(IArgument source) => value = ((Argument<T>)source).value;
             public void Clear() => value = default;
         }

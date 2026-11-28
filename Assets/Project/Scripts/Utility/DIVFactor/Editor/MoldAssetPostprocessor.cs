@@ -16,8 +16,10 @@ namespace AetherAlmachina.Editor.DIVFactor
         {
             bool externalChange = false;
             foreach (string path in imported.Concat(deleted).Concat(moved).Concat(movedFrom))
+            {
                 if (path.StartsWith(MoldBaker.PrefabRoot + "/", StringComparison.Ordinal) && path.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
                     externalChange |= !MoldBaker.WrittenPrefabs.Remove(path);
+            }
             if (externalChange) Schedule();
         }
 

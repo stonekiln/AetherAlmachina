@@ -27,8 +27,9 @@ namespace AetherAlmachina.Editor.DIVFactor
         public static IEnumerable<FieldInfo> Fields(Type componentType)
         {
             for (Type current = componentType; current != null && current != typeof(MonoBehaviour); current = current.BaseType)
-                foreach (FieldInfo field in current.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
-                    yield return field;
+            {
+                foreach (FieldInfo field in current.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly)) yield return field;
+            }
         }
 
         public static void ValidateType(Type componentType, ISet<string> knownPaths)
@@ -98,8 +99,10 @@ namespace AetherAlmachina.Editor.DIVFactor
             HashSet<string> playerAssemblies = new(CompilationPipeline.GetAssemblies(AssembliesType.Player).Select(assembly => assembly.name));
             HashSet<string> paths = new(index.Keys, StringComparer.Ordinal);
             foreach (Type componentType in TypeCache.GetTypesDerivedFrom<MonoBehaviour>())
+            {
                 if (!componentType.ContainsGenericParameters && playerAssemblies.Contains(componentType.Assembly.GetName().Name))
                     ValidateType(componentType, paths);
+            }
         }
 
         static FactoryBinding[] Bindings(MonoBehaviour[] targets, Dictionary<string, string> index)
@@ -122,7 +125,7 @@ namespace AetherAlmachina.Editor.DIVFactor
 
         static MonoBehaviour[] Components(GameObject root)
             => root.GetComponentsInChildren<MonoBehaviour>(true)
-                .Where(component => !(component is MoldMetadata) && !(component is MoldSceneBootstrap)).ToArray();
+                .Where(component => component is not MoldMetadata && component is not MoldSceneBootstrap).ToArray();
 
         static void BakePrefabs(Dictionary<string, string> index)
         {
@@ -207,8 +210,10 @@ namespace AetherAlmachina.Editor.DIVFactor
             foreach (FactoryBinding binding in bindings)
                 dependencies.Add(new("Scene: " + scene.path, HierarchyPath(binding.Owner.transform) + ": " + binding.Owner.GetType().Name + "." + binding.FieldName, binding.Path));
             foreach (MoldEntry entry in entries)
+            {
                 foreach (FactoryBinding binding in entry.Prefab.Bindings)
                     dependencies.Add(new(entry.Path, HierarchyPath(binding.Owner.transform) + ": " + binding.Owner.GetType().Name + "." + binding.FieldName, binding.Path));
+            }
             string catalogPath = CatalogPath(scene);
             PrefabCatalog catalog = AssetDatabase.LoadAssetAtPath<PrefabCatalog>(catalogPath);
             if (!catalog)
@@ -343,8 +348,10 @@ namespace AetherAlmachina.Editor.DIVFactor
         {
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Editモードで実行してください。");
             foreach (string folder in new[] { "EntityObject", "SkillCard", "Stage" })
+            {
                 if (AssetDatabase.IsValidFolder("Assets/Project/Resources/" + folder) && AssetDatabase.IsValidFolder(PrefabRoot + "/" + folder))
                     throw new BuildFailedException("移動先が既にあります。手動で統合してください: " + PrefabRoot + "/" + folder);
+            }
             if (AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Resources/LifetimeScopes.prefab") &&
                 AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/DIVFactorLegacy/LifetimeScopes.prefab"))
                 throw new BuildFailedException("旧Rootの移動先が既にあります。先に重複を解消してください。");

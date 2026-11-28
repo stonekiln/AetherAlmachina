@@ -34,63 +34,48 @@ namespace Tools.Helpers
         public bool HasFlag(TEnum flag) => HasAll(flag);
 
         /// <summary>すべてのビットが立っていれば true。指定ビットがゼロなら常に true です。</summary>
-        public bool HasAll(TEnum first, params TEnum[] additional)
-            => HasAllBits(Combine(first, additional));
+        public bool HasAll(TEnum first, params TEnum[] additional) => HasAllBits(Combine(first, additional));
 
         // in を付けた集合版より、既存の列挙値版が default リテラルで優先されます。
         /// <summary>相手の集合のフラグをすべて含むか判定します。</summary>
-        public bool HasAll(in EnumFlags<TEnum> other)
-            => HasAllBits(GetBits(other));
+        public bool HasAll(in EnumFlags<TEnum> other) => HasAllBits(GetBits(other));
 
         /// <summary>いずれかのビットが立っていれば true。指定ビットがゼロなら常に false です。</summary>
-        public bool HasAny(TEnum first, params TEnum[] additional)
-            => (bits & Combine(first, additional)) != 0;
+        public bool HasAny(TEnum first, params TEnum[] additional) => (bits & Combine(first, additional)) != 0;
 
         /// <summary>相手の集合と重なるフラグが一つでもあるか判定します。</summary>
-        public bool HasAny(in EnumFlags<TEnum> other)
-            => (bits & GetBits(other)) != 0;
+        public bool HasAny(in EnumFlags<TEnum> other) => (bits & GetBits(other)) != 0;
 
         /// <summary>指定値と現在値で立っている状態が異なるフラグを返します。</summary>
-        public TEnum GetChangedFlags(TEnum other)
-            => FromBits(bits ^ ToBits(other));
+        public TEnum GetChangedFlags(TEnum other) => FromBits(bits ^ ToBits(other));
 
         /// <summary>二つの集合でオン・オフが異なるフラグを返します。</summary>
-        public TEnum GetChangedFlags(in EnumFlags<TEnum> other)
-            => FromBits(bits ^ GetBits(other));
+        public TEnum GetChangedFlags(in EnumFlags<TEnum> other) => FromBits(bits ^ GetBits(other));
 
         /// <summary>現在値と指定値の和集合を新しいインスタンスで返します。</summary>
-        public EnumFlags<TEnum> Union(TEnum other)
-            => new EnumFlags<TEnum>(bits | ToBits(other));
+        public EnumFlags<TEnum> Union(TEnum other) => new(bits | ToBits(other));
 
         /// <summary>二つの集合の和集合を新しいインスタンスで返します。</summary>
-        public EnumFlags<TEnum> Union(in EnumFlags<TEnum> other)
-            => new EnumFlags<TEnum>(bits | GetBits(other));
+        public EnumFlags<TEnum> Union(in EnumFlags<TEnum> other) => new(bits | GetBits(other));
 
         /// <summary>現在値と指定値の共通部分を新しいインスタンスで返します。</summary>
-        public EnumFlags<TEnum> Intersect(TEnum other)
-            => new EnumFlags<TEnum>(bits & ToBits(other));
+        public EnumFlags<TEnum> Intersect(TEnum other) => new(bits & ToBits(other));
 
         /// <summary>二つの集合の共通部分を新しいインスタンスで返します。</summary>
-        public EnumFlags<TEnum> Intersect(in EnumFlags<TEnum> other)
-            => new EnumFlags<TEnum>(bits & GetBits(other));
+        public EnumFlags<TEnum> Intersect(in EnumFlags<TEnum> other) => new(bits & GetBits(other));
 
         /// <summary>現在値から指定値のフラグを除いた集合を新しいインスタンスで返します。</summary>
-        public EnumFlags<TEnum> Except(TEnum other)
-            => new EnumFlags<TEnum>(bits & ~ToBits(other));
+        public EnumFlags<TEnum> Except(TEnum other) => new(bits & ~ToBits(other));
 
         /// <summary>現在の集合から相手のフラグを除いた集合を新しいインスタンスで返します。</summary>
-        public EnumFlags<TEnum> Except(in EnumFlags<TEnum> other)
-            => new EnumFlags<TEnum>(bits & ~GetBits(other));
+        public EnumFlags<TEnum> Except(in EnumFlags<TEnum> other) => new EnumFlags<TEnum>(bits & ~GetBits(other));
 
-        public bool Add(TEnum first, params TEnum[] additional)
-            => Update(bits | Combine(first, additional));
+        public bool Add(TEnum first, params TEnum[] additional) => Update(bits | Combine(first, additional));
 
-        public bool Remove(TEnum first, params TEnum[] additional)
-            => Update(bits & ~Combine(first, additional));
+        public bool Remove(TEnum first, params TEnum[] additional) => Update(bits & ~Combine(first, additional));
 
         /// <summary>指定したビットだけを enabled の状態に揃えます。</summary>
-        public bool SetEnabled(TEnum flags, bool enabled)
-            => enabled ? Add(flags) : Remove(flags);
+        public bool SetEnabled(TEnum flags, bool enabled) => enabled ? Add(flags) : Remove(flags);
 
         /// <summary>現在値全体を指定値に置き換えます。</summary>
         public bool Replace(TEnum value) => Update(ToBits(value));
@@ -99,8 +84,7 @@ namespace Tools.Helpers
 
         bool HasAllBits(ulong mask) => (bits & mask) == mask;
 
-        static ulong GetBits(EnumFlags<TEnum> other)
-            => (other ?? throw new ArgumentNullException(nameof(other))).bits;
+        static ulong GetBits(EnumFlags<TEnum> other) => (other ?? throw new ArgumentNullException(nameof(other))).bits;
 
         bool Update(ulong next)
         {

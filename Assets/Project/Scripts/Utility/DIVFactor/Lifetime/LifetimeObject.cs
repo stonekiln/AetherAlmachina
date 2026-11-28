@@ -106,7 +106,9 @@ namespace DIVFactor.Lifetime
             parentOwner = Parent as LifetimeObject;
             parentOwner?.children.Add(this);
             foreach (MonoBehaviour component in metadata.Spawners)
+            {
                 if (component) ((ILifetimeSpawner)component).SpawnConfigure(new(component, this, metadata));
+            }
 
             lifecycle = new LifecycleRunner(sceneRoot ? LifecycleParticipants.From(Array.Empty<object>()) : metadata.Participants, container.Resolve<LifecycleEventHub>(),
                 () => ownership.SetVisible(true), () => ownership.SetVisible(false), ScheduleDestroy,

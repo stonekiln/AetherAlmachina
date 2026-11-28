@@ -4,8 +4,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+
 #if UNITY_EDITOR
+
 using DIVFactor.Spawner;
+
 #endif
 
 namespace DIVFactor.Mold
@@ -51,11 +54,13 @@ namespace DIVFactor.Mold
             if (!IsBaked) throw new InvalidOperationException("Moldの事前生成情報がありません。Editorで再生成してください。");
             FactoryBinding match = null;
             foreach (FactoryBinding binding in bindings)
+            {
                 if (binding.Owner == owner && binding.FactoryType == factoryType.AssemblyQualifiedName && (fieldName == null || binding.FieldName == fieldName))
                 {
                     if (match != null) throw new InvalidOperationException(owner.GetType().Name + ": 同型Factoryが複数あります。Inject(out factory, nameof(factory))で指定してください。");
                     match = binding;
                 }
+            }
             return match ?? throw new InvalidOperationException(owner.GetType().Name + ": Factory対応表がありません。Mold属性と再生成を確認してください。");
         }
 #if UNITY_EDITOR

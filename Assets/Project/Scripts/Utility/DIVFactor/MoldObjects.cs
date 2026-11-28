@@ -25,7 +25,9 @@ namespace DIVFactor
                 if (!entry.Prefab) throw new InvalidOperationException("Mold参照がありません: " + path);
                 if ((lookup.TryGetValue(path, out MoldMetadata existing) && existing != entry.Prefab) ||
                     (additions.TryGetValue(path, out existing) && existing != entry.Prefab))
+                {
                     throw new InvalidOperationException("シーン間でMoldパスが衝突しています: " + path);
+                }
                 additions[path] = entry.Prefab;
             }
             foreach (var pair in additions) lookup[pair.Key] = pair.Value;
@@ -37,7 +39,9 @@ namespace DIVFactor
             if (!catalogs.Remove(catalog)) return;
             lookup.Clear();
             foreach (PrefabCatalog remaining in catalogs)
+            {
                 foreach (MoldEntry entry in remaining.Entries) lookup[entry.Path] = entry.Prefab;
+            }
         }
 
         public static GameObject Load(string path)

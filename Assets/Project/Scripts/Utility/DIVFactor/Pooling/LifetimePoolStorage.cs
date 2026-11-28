@@ -78,7 +78,7 @@ namespace DIVFactor.Pooling
 
         public bool Return(T instance)
         {
-            if (disposed || ReferenceEquals(instance, null) || !instances.TryGetValue(instance, out Entry entry) || !entry.Rented)
+            if (disposed || instance is null || !instances.TryGetValue(instance, out Entry entry) || !entry.Rented)
                 return false;
             entry.Rented = false;
             pool.Release(entry);
@@ -87,7 +87,7 @@ namespace DIVFactor.Pooling
 
         public void NotifyDestroyed(T instance)
         {
-            if (ReferenceEquals(instance, null) || !instances.TryGetValue(instance, out Entry entry)) return;
+            if (instance is null || !instances.TryGetValue(instance, out Entry entry)) return;
             RemoveInstance(entry);
             if (entry.Rented)
             {
@@ -112,7 +112,7 @@ namespace DIVFactor.Pooling
             if (failures.Count != 0) throw new AggregateException(failures);
         }
 
-        bool Alive(T instance) => !ReferenceEquals(instance, null) && isAlive(instance);
+        bool Alive(T instance) => instance is not null && isAlive(instance);
         Entry CreateEntry()
         {
             Entry entry = new();
@@ -121,7 +121,7 @@ namespace DIVFactor.Pooling
         }
         void RemoveInstance(Entry entry)
         {
-            if (!ReferenceEquals(entry.Instance, null)) instances.Remove(entry.Instance);
+            if (entry.Instance is not null) instances.Remove(entry.Instance);
             entry.Instance = null;
         }
         void DestroyInstance(Entry entry)

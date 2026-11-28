@@ -19,7 +19,8 @@ namespace DIVFactor.Pooling
             if (storage != null || disposed) throw new InvalidOperationException("プールは設定済みです。");
             this.owner = owner ? owner : throw new ArgumentNullException(nameof(owner));
             storage = new LifetimePoolStorage<LifetimeObject>(create,
-                (scope, arguments) => scope.BeginUse(arguments), scope => scope.DestroyForOwner(),
+                (scope, arguments) => scope.BeginUse(arguments),
+                scope => scope.DestroyForOwner(),
                 scope => scope && scope.IsUsable, maxRetained);
             owner.TrackPool(this);
         }
@@ -31,8 +32,7 @@ namespace DIVFactor.Pooling
             return storage.Rent(arguments).Container;
         }
 
-        internal bool Return(LifetimeObject scope)
-            => !disposed && owner && owner.IsUsable && storage.Return(scope);
+        internal bool Return(LifetimeObject scope) => !disposed && owner && owner.IsUsable && storage.Return(scope);
 
         internal void NotifyDestroyed(LifetimeObject scope) => storage?.NotifyDestroyed(scope);
 

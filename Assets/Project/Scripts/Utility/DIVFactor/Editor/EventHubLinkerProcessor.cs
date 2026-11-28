@@ -72,10 +72,12 @@ namespace AetherAlmachina.Editor.DIVFactor
             {
                 XElement assemblyElement = new("assembly", new XAttribute("fullname", assemblyGroup.Key));
                 foreach (Type preservedType in assemblyGroup.OrderBy(candidate => candidate.FullName, StringComparer.Ordinal))
-                    assemblyElement.Add(new XElement("type",
-                        new XAttribute("fullname", preservedType.FullName.Replace('+', '/')),
+                {
+                    assemblyElement.Add(
+                        new XElement("type", new XAttribute("fullname", preservedType.FullName.Replace('+', '/')),
                         new XAttribute("preserve", "all")));
-                linker.Add(assemblyElement);
+                    linker.Add(assemblyElement);
+                }
             }
 
             return new XDocument(linker);

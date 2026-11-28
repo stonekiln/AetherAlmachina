@@ -207,8 +207,10 @@ namespace DIVFactor.Lifecycle
             Attempt(() => usageEvents.Spawn.OnCompleted(), failures);
             Attempt(clearArguments, failures);
             if (returnToPool != null && injected)
+            {
                 foreach (IInjectable target in participants.Injectables)
                     Attempt(() => target.Injection(activeResolver), failures);
+            }
             began = injected = subscriptionsReady = false;
             activeResolver = null;
             usageEvents = null;
