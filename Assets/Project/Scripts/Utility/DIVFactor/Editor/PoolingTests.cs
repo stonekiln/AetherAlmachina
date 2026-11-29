@@ -261,7 +261,7 @@ namespace AetherAlmachina.Editor.DIVFactor
             readonly LifecycleEventHub events;
             public EndOnActivate(LifecycleEventHub events) => this.events = events;
             public void Subscribe(SubscriptionContext context)
-                => context.Subscribed.SubscribeLifecycle(() => events.Release.OnNext(new()), context.Fail);
+                => context.Subscribed.Subscribe(() => events.Release.OnNext(new()));
         }
 
         sealed class Owner : IDisposable
@@ -319,7 +319,7 @@ namespace AetherAlmachina.Editor.DIVFactor
             {
                 resolver.Inject(out Payload);
                 resolver.Inject(out Events);
-                resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+                resolver.Injected.Subscribe(Initialize);
             }
             public void Initialize()
             {
@@ -331,7 +331,7 @@ namespace AetherAlmachina.Editor.DIVFactor
             {
                 Usage = context.Lifetime;
                 Signal.Subscribe(value => Received += value).AddTo(Usage);
-                context.Subscribed.SubscribeLifecycle(Activate, context.Fail);
+                context.Subscribed.Subscribe(Activate);
             }
             public void Activate() { if (Payload.EndImmediately) Events.Release.OnNext(new()); }
             public void Release()

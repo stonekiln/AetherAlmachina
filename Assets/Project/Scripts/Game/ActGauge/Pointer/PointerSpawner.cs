@@ -1,7 +1,6 @@
 using AetherAlmachina.Skill;
 using DConfig.ActPointerLife;
 using DIVFactor.Injectable;
-using DIVFactor.Lifecycle;
 using DIVFactor.Spawner;
 using UnityEngine;
 
@@ -31,7 +30,7 @@ namespace AetherAlmachina.ActGauge.Pointer
                     .Inject(out pointerFactory);
         }
         public void Injection(InjectableResolver resolver)
-            => resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            => resolver.Injected.Subscribe(Initialize);
 
         void Initialize()
         {

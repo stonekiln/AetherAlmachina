@@ -87,20 +87,20 @@ namespace AetherAlmachina.Editor.DIVFactor
                 resolver.Inject(out ownership);
                 resolver.Inject(out events);
                 Trace.Add("inject");
-                resolver.Injected.SubscribeLifecycle(() => Trace.Add("initialize"), resolver.Fail);
+                resolver.Injected.Subscribe(() => Trace.Add("initialize"));
             }
             public void UpdateView(ViewContext context)
             {
                 ownership.Track(gameObject);
                 transform.SetParent(Destination, false);
                 Trace.Add("view");
-                context.UpdatedView.SubscribeLifecycle(() => Trace.Add("updated"), context.Fail);
+                context.UpdatedView.Subscribe(() => Trace.Add("updated"));
             }
             public void Subscribe(SubscriptionContext context)
             {
                 usage = context.Lifetime;
                 Trace.Add("subscribe");
-                context.Subscribed.SubscribeLifecycle(() => Trace.Add("activate"), context.Fail);
+                context.Subscribed.Subscribe(() => Trace.Add("activate"));
             }
             void OnEnable() => Trace.Add("enable");
             public void Release()

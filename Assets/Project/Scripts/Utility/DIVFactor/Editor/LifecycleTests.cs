@@ -250,23 +250,63 @@ namespace AetherAlmachina.Editor.DIVFactor
             LifecycleEventHub events = container.Resolve<LifecycleEventHub>();
             List<string> trace = new();
             Probe first = new("A", trace), second = new("B", trace);
+            int streamValues = 0, streamCompletions = 0;
             first.Action = phase => { if (phase == "updated") events.Release.OnNext(new()); };
+            second.Action = phase =>
+            {
+                if (phase == "view")
+                    second.LastView.AsObservable().Subscribe(_ => streamValues++, _ => streamCompletions++);
+            };
             using LifecycleRunner runner = new(new[] { first, second }, events, () => trace.Add("show"), null,
                 () => trace.Add("destroy"), returnToPool: () => trace.Add("pool"));
             runner.Run(new(container));
             Assert.That(trace, Does.Not.Contain("B.updated"));
             Assert.That(trace, Does.Not.Contain("show"));
             Assert.That(runner.State, Is.EqualTo(LifecycleState.Released));
+            Assert.That((streamValues, streamCompletions), Is.EqualTo((0, 1)));
 
             int lateValues = 0, lateCompletions = 0;
-            using var old = second.LastView.Subscribe(_ => lateValues++, _ => lateCompletions++);
+            using var lateCallback = second.LastView.Subscribe(() => lateValues++);
+            using var oldStream = second.LastView.AsObservable().Subscribe(_ => lateValues++, _ => lateCompletions++);
             Assert.That(lateCompletions, Is.EqualTo(1));
             first.Action = null;
+            second.Action = null;
             runner.Run(new(container));
             Assert.That(trace.FindAll(value => value == "A.initialize").Count, Is.EqualTo(2),
                 "返却時の再Injectionでは初期化しない");
             Assert.That(trace.FindAll(value => value == "B.updated").Count, Is.EqualTo(1));
             Assert.That(lateValues, Is.Zero);
+            Assert.That((streamValues, streamCompletions), Is.EqualTo((0, 1)));
+        }
+
+        [Test]
+        public void DisposedCompletionSubscriptionSkipsTheCallback()
+        {
+            using IObjectResolver container = Build();
+            Probe probe = new("A", new());
+            int cancelled = 0, completed = 0;
+            probe.Action = phase =>
+            {
+                if (phase == "view")
+                {
+                    probe.LastView.Subscribe(() => cancelled++).Dispose();
+                    probe.LastView.Subscribe(() => completed++);
+                }
+            };
+            using LifecycleRunner runner = new(new[] { probe }, container.Resolve<LifecycleEventHub>(), null, null, () => { });
+            runner.Run(new(container));
+            Assert.That((cancelled, completed), Is.EqualTo((0, 1)));
+        }
+
+        [Test]
+        public void ResolverOutsideLifecycleHasAnEmptyCompletion()
+        {
+            using IObjectResolver container = Build();
+            LifecycleCompletion completion = new InjectableResolver(container).Injected;
+            int calls = 0, ended = 0;
+            using var callback = completion.Subscribe(() => calls++);
+            using var stream = completion.AsObservable().Subscribe(_ => calls++, _ => ended++);
+            Assert.That((calls, ended), Is.EqualTo((0, 1)));
         }
 
         sealed class Probe : ISubscribingViewUpdater, IReleasable
@@ -280,26 +320,26 @@ namespace AetherAlmachina.Editor.DIVFactor
             internal bool ReleasedWithClosedUsage;
             internal Probe(string name, List<string> trace) { this.name = name; this.trace = trace; }
             void Record(string phase) { trace.Add(name + "." + phase); Action?.Invoke(phase); }
-            internal Observable<Unit> LastView;
+            internal LifecycleCompletion LastView;
             internal LifecycleEventHub Events;
             public void Injection(InjectableResolver resolver)
             {
                 resolver.Inject(out Events);
                 Record("inject");
-                resolver.Injected.SubscribeLifecycle(() => Record("initialize"), resolver.Fail);
+                resolver.Injected.Subscribe(() => Record("initialize"));
             }
             public void UpdateView(ViewContext context)
             {
-                Record("view");
                 LastView = context.UpdatedView;
-                LastView.SubscribeLifecycle(() => Record("updated"), context.Fail);
+                Record("view");
+                LastView.Subscribe(() => Record("updated"));
             }
             public void Subscribe(SubscriptionContext context)
             {
                 usage = context.Lifetime;
                 Signal.Subscribe(amount => Received += amount).AddTo(usage);
                 Record("subscribe");
-                context.Subscribed.SubscribeLifecycle(() => Record("activate"), context.Fail);
+                context.Subscribed.Subscribe(() => Record("activate"));
             }
             public void Release() { ReleasedWithClosedUsage = usage == null || usage.IsDisposed; Record("release"); }
         }

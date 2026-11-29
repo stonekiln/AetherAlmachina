@@ -1,5 +1,4 @@
 using DIVFactor.Lifecycle;
-using R3;
 using System;
 using VContainer;
 
@@ -25,7 +24,7 @@ namespace DIVFactor.Injectable
         readonly LifecycleEventHub usageEvents;
         readonly CompletionPhase injection;
 
-        public Observable<Unit> Injected => injection?.Signal ?? Observable.Empty<Unit>();
+        public LifecycleCompletion Injected => injection?.Completion ?? LifecycleCompletion.Empty;
         public void Fail(Exception exception) => injection?.Fail(exception);
 
         public InjectableResolver(IObjectResolver resolver)

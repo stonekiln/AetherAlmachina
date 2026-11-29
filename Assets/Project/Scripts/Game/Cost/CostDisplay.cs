@@ -19,7 +19,7 @@ namespace AetherAlmachina.Cost
         public void Injection(InjectableResolver resolver)
         {
             resolver.Inject(out owner);
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
 
         public void Subscribe(SubscriptionContext context)

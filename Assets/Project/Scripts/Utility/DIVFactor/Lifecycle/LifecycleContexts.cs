@@ -7,7 +7,7 @@ namespace DIVFactor.Lifecycle
     {
         readonly CompletionPhase phase;
         internal ViewContext(CompletionPhase phase) => this.phase = phase;
-        public Observable<Unit> UpdatedView => phase.Signal;
+        public LifecycleCompletion UpdatedView => phase.Completion;
         public void Fail(Exception exception) => phase.Fail(exception);
     }
 
@@ -20,28 +20,27 @@ namespace DIVFactor.Lifecycle
             Lifetime = lifetime;
             this.phase = phase;
         }
-        public Observable<Unit> Subscribed => phase.Signal;
+        public LifecycleCompletion Subscribed => phase.Completion;
         public void Fail(Exception exception) => phase.Fail(exception);
     }
 
-    public static class LifecycleSubscriptionExtensions
+    /// <summary>使用開始の段階が正常に完了したときに、一度だけ通知する。</summary>
+    public sealed class LifecycleCompletion
     {
-        // R3は購読側の例外をOnErrorResumeへ流す。失敗を同じ開始処理へ戻して表示を止める。
-        public static IDisposable SubscribeLifecycle(this Observable<Unit> signal, Action onReady, Action<Exception> fail)
+        internal static readonly LifecycleCompletion Empty = new(null);
+        readonly CompletionPhase phase;
+
+        internal LifecycleCompletion(CompletionPhase phase) => this.phase = phase;
+
+        /// <summary>同期処理を登録する。処理中の例外はライフサイクルの開始処理へ戻る。</summary>
+        public IDisposable Subscribe(Action onReady)
         {
             if (onReady == null) throw new ArgumentNullException(nameof(onReady));
-            if (fail == null) throw new ArgumentNullException(nameof(fail));
-            if (ReferenceEquals(signal, Observable.Empty<Unit>())) return Disposable.Empty;
-            return signal.SubscribeLifecycle(_ => onReady(), fail);
+            return phase?.Subscribe(onReady) ?? Disposable.Empty;
         }
 
-        public static IDisposable SubscribeLifecycle(this Observable<Unit> signal, Action<Unit> onReady, Action<Exception> fail)
-        {
-            if (onReady == null) throw new ArgumentNullException(nameof(onReady));
-            if (fail == null) throw new ArgumentNullException(nameof(fail));
-            if (ReferenceEquals(signal, Observable.Empty<Unit>())) return Disposable.Empty;
-            return signal.Subscribe(onReady, fail, result => { if (result.IsFailure) fail(result.Exception); });
-        }
+        /// <summary>R3の演算子や終了通知を使うための、読み取り専用の通知を返す。</summary>
+        public Observable<Unit> AsObservable() => phase?.Signal ?? Observable.Empty<Unit>();
     }
 
     // 使用ごと・段階ごとに独立させる。購読する対象がなければSubjectは不要。
@@ -51,12 +50,25 @@ namespace DIVFactor.Lifecycle
         Action<Exception> reportFailure;
         Subject<Unit> source;
         Observable<Unit> signal;
+        LifecycleCompletion completion;
         bool closed;
 
         internal CompletionPhase(Func<bool> canContinue, Action<Exception> reportFailure)
         {
             this.canContinue = canContinue;
             this.reportFailure = reportFailure;
+        }
+
+        internal LifecycleCompletion Completion => completion ??= new(this);
+
+        internal IDisposable Subscribe(Action onReady)
+        {
+            if (closed) return Disposable.Empty;
+            // R3はコールバックの例外をOnErrorResumeへ流すため、同じ開始処理の失敗として扱う。
+            return Signal.Subscribe(_ => onReady(), Fail, result =>
+            {
+                if (result.IsFailure) Fail(result.Exception);
+            });
         }
 
         internal Observable<Unit> Signal

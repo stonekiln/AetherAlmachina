@@ -23,7 +23,7 @@ namespace AetherAlmachina.Cost
         {
             resolver.Inject(out settings);
             resolver.Inject(out AutoIncrease);
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
 
         public void Initialize() => costSettings = settings.CostSettings;
