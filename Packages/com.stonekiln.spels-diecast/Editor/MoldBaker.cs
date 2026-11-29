@@ -22,8 +22,10 @@ namespace DIecast.Editor
 {
     public static class MoldBaker
     {
-        public const string PrefabRoot = "Assets/Project/SPELs-DIecastPrefabs";
-        public const string GeneratedRoot = "Assets/Project/SPELs-DIecastGenerated";
+        /// <summary>Mold を置くフォルダ。プロジェクトごとに ProjectSettings で変えられる。</summary>
+        public static string PrefabRoot => MoldSettings.PrefabRoot;
+        /// <summary>シーンごとのカタログの置き場所。どのプロジェクトでも同じ場所に固定する。</summary>
+        public const string GeneratedRoot = "Assets/SPELs-DIecast/Generated";
         internal static bool Baking { get; private set; }
         internal static readonly HashSet<string> WrittenPrefabs = new(StringComparer.Ordinal);
 

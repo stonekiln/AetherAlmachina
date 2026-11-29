@@ -8,7 +8,7 @@ SPEL は `Scopes`、`Prefabs`、`Events`、`Lifetimes` の頭文字です。末�
 
 - 型名を書く型: 基底クラス、実装するインターフェイス、属性、コールバックの引数、注入・購読・発行する型、拡張メソッドを定義する型（`using` が無いと呼べない）、`Factory` のようにフィールドの型として書く型。
 - 型を足すときは、利用者が名前を書くかで置き場所を決める。浅い名前空間は増やさない。
-- `Factory`・`ActionFactory` は保存済みの Prefab・カタログに完全名（`DIecast.Prefabs.Factory`2[...]`）が残るため動かさない。`MoldMetadata`・`PrefabCatalog`・`MoldSceneBootstrap` は Script の GUID で参照されるので、名前空間を変えても保存データは壊れない（`m_EditorClassIdentifier` は表示用）。
+- `Factory`・`ActionFactory` は保存済みの Prefab・カタログに、アセンブリ名（`DIecast.Runtime`）を含む完全名（`DIecast.Prefabs.Factory`2[...], DIecast.Runtime`）が残るため、名前空間もアセンブリも動かさない。`MoldMetadata`・`PrefabCatalog`・`MoldSceneBootstrap` は Script の GUID で参照されるので、名前空間を変えても保存データは壊れない（`m_EditorClassIdentifier` は表示用）。
 
 ## 名前空間の一覧
 
@@ -28,11 +28,11 @@ SPEL は `Scopes`、`Prefabs`、`Events`、`Lifetimes` の頭文字です。末�
 | `DIecast.Lifetimes.Lifecycle.Phases` | 段階ごとの完了通知 | `LifecycleCompletion`、`CompletionPhase` |
 | `DIecast.Lifetimes.Pooling` | 返却と再利用 | `LifetimePool`、`LifetimeArguments` |
 | `DIecast.Lifetimes.Pooling.Storage` | プールの貸出・待機の保管 | `LifetimePoolStorage` |
-| `DIecast.Editor` | Mold の焼き付け、ビルド・再生前の検証 | `MoldBaker`、`MoldBuildGuard`、`MoldPlayGuard` |
+| `DIecast.Editor` | Mold の焼き付け、ビルド・再生前の検証、プロジェクト設定 | `MoldBaker`、`MoldSettings`、`MoldBuildGuard`、`MoldPlayGuard` |
 | `DIecast.Editor.Processing` | アセット・シーン・ビルドへの処理 | `MoldAssetPostprocessor`、`LifetimeSceneProcessor`、`EventHubLinkerProcessor` |
-| `DIecast.Editor.Inspectors` | Inspector とウィンドウ | `MoldMetadataInspector`、`PrefabCatalogInspector`、`MoldCatalogWindow` |
+| `DIecast.Editor.Inspectors` | Inspector、ウィンドウ、Project Settings の画面 | `MoldMetadataInspector`、`PrefabCatalogInspector`、`MoldCatalogWindow`、`MoldSettingsProvider` |
 
-Editor のテストは `DIecast.Editor` に置く（パッケージ化では対象外）。
+Editor のテストは `DIecast.Editor` に置く（パッケージには含めない）。
 
 `LifetimeObject` は DI スコープを作る基底型です。`UsageLifetime` は生成された個体の1回分の使用期間を表し、プールから同じ個体を取り出すたびに区切り直します。
 

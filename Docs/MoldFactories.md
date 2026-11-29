@@ -40,7 +40,7 @@ public void SpawnConfigure(SpawnerBuilder builder)
 
 ## フォルダと自動更新
 
-管理フォルダは`Assets/Project/SPELs-DIecastPrefabs`。例のパスは`Assets/Project/SPELs-DIecastPrefabs/SkillCard/CardBase.prefab`に対応する。先頭`./`、拡張子、空要素、`.`、`..`は禁止。`Path.Combine`等のバックスラッシュは`/`に正規化する。キーは大小文字を区別するが、移植時の衝突を防ぐため大小文字だけ違うPrefabは登録できない。
+管理フォルダは既定で`Assets/SPELs-DIecast/Prefabs`。プロジェクトごとに`ProjectSettings/SPELs-DIecast.json`の`prefabRoot`か、Project Settings の SPELs-DIecast で変えられる。このプロジェクトは`Assets/Project/SPELs-DIecastPrefabs`を指定していて、例のパスは`Assets/Project/SPELs-DIecastPrefabs/SkillCard/CardBase.prefab`に対応する。指定は`Assets`の下のフォルダに限り、生成物のフォルダの中には置けない。先頭`./`、拡張子、空要素、`.`、`..`は禁止。`Path.Combine`等のバックスラッシュは`/`に正規化する。キーは大小文字を区別するが、移植時の衝突を防ぐため大小文字だけ違うPrefabは登録できない。
 
 管理フォルダ内のPrefab追加・変更、スクリプト再コンパイル後に、ルートへ`MoldMetadata`を追加・更新する。非アクティブな子も含めて取得し、Spawner、Injection、UpdateView、Subscribe、Releaseの参照配列とFactory対応表を保存する。完了フックは使用時に登録するので保存しない。旧形式のPrefabとシーンはEditorの既存の再生成処理で形式2へ更新する。配列はprivateのシリアライズフィールド。Inspectorには読み取り専用の一覧を表示する。`SPELs-DIecast/Mold catalog`で全Prefab、実行用カタログ、各Moldの参照元を確認できる。
 
@@ -52,7 +52,7 @@ EditorのEnter Play Mode SettingsではReload Sceneを有効にする。Reload D
 
 シーンの全Spawnerを探索起点とし、FactoryのMold依存を再帰的に収集する。複数の起点を統合し、既訪問のMoldは再探索しない。循環も許容するが、実際のゲーム処理による無限Spawnを防ぐ機能ではない。
 
-`Assets/Project/SPELs-DIecastGenerated/Catalog_<Scene GUID>.asset`に、シーンから到達できるMoldだけを保存する。カタログはScriptableObjectアセットである。SceneとPrefabの参照元を文字列で記録し、全Prefabへの参照を持つEditor専用の一覧アセットは作らない。未使用PrefabがResources外にあり、ほかのScene・Prefab・preloaded assets等からも参照されていなければ、通常のPlayerビルドへの収録経路がなくなる。Variantの基底PrefabなどUnityのアセット依存は別途含まれ得る。
+`Assets/SPELs-DIecast/Generated/Catalog_<Scene GUID>.asset`（場所は固定。シーンから参照されるのでコミットする）に、シーンから到達できるMoldだけを保存する。カタログはScriptableObjectアセットである。SceneとPrefabの参照元を文字列で記録し、全Prefabへの参照を持つEditor専用の一覧アセットは作らない。未使用PrefabがResources外にあり、ほかのScene・Prefab・preloaded assets等からも参照されていなければ、通常のPlayerビルドへの収録経路がなくなる。Variantの基底PrefabなどUnityのアセット依存は別途含まれ得る。
 
 ビルド時に処理中のSceneへ`MoldSceneBootstrap`と事前生成データを設定し、対応するカタログを参照させる。標準ビルドは有効なBuild Settingsシーンを準備する。カスタムビルドで異なるScene一覧を渡す場合は、先に`MoldBaker.PrepareBuild(options.scenes)`を呼ぶ。ビルド処理内でアセットを再保存せず、事前生成済みカタログとの整合を検証してからSceneへ設定する。
 
