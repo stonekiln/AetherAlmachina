@@ -508,7 +508,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DIecast.Prefabs.Molds.MoldMetadata
+  m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
   format: 2
   components:
   - {fileID: 3749708330016419633}
@@ -551,28 +551,28 @@ MonoBehaviour:
     fieldName: playerFactory
     factoryType: DIecast.Prefabs.Factory`2[[AetherAlmachina.Entities.Parameter.StatusAsset,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.Entities.Faction.Player,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Assembly-CSharp,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: EntityObject/PlayerMock
   - owner: {fileID: 3749708330016419633}
     fieldName: enemyFactory
     factoryType: DIecast.Prefabs.Factory`2[[AetherAlmachina.Entities.Parameter.StatusAsset,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.Entities.Faction.Enemy,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Assembly-CSharp,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: EntityObject/EnemyMock
   - owner: {fileID: 4074130475286660862}
     fieldName: pointerFactory
     factoryType: DIecast.Prefabs.ActionFactory`2[[AetherAlmachina.Skill.ActivatedSkillData,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.ActGauge.Pointer.PointerSpawnerData,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Assembly-CSharp,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: Stage/ActPointer/Pointer
   - owner: {fileID: 8853175574656691351}
     fieldName: pointerFactory
     factoryType: DIecast.Prefabs.ActionFactory`2[[AetherAlmachina.Skill.ActivatedSkillData,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.ActGauge.Pointer.PointerSpawnerData,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Assembly-CSharp,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: Stage/ActPointer/Pointer
 --- !u!1 &2345948153315174201

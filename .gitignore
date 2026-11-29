@@ -77,6 +77,8 @@ crashlytics-build.properties
 # Asset Store files
 /[Aa]ssets/*
 !/[Aa]ssets/Project/
+# SPELs-DIecast が生成するカタログ（シーンから GUID で参照されるためコミットする）
+!/[Aa]ssets/SPELs-DIecast/
 
 # Project setting files
 /ProjectSettings/SceneTemplateSettings.json
