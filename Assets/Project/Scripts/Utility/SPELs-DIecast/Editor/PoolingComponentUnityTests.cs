@@ -9,6 +9,8 @@ using AetherAlmachina.Skill.Effect.Selectors;
 using DConfig.EntityLife.Event;
 using DG.Tweening;
 using DIecast.Events;
+using DIecast.Lifetimes.Lifecycle;
+using DIecast.Lifetimes.Pooling;
 using DIecast.Scopes;
 using DIecast.Lifetimes;
 using NUnit.Framework;

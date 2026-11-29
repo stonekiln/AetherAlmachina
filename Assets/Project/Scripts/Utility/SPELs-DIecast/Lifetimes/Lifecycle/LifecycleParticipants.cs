@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DIecast.Lifetimes
+namespace DIecast.Lifetimes.Lifecycle
 {
     /// <summary>分類はEditorで保存し、使用期間を繰り返しても再分類しない。</summary>
     public sealed class LifecycleParticipants

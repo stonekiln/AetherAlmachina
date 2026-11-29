@@ -1,4 +1,5 @@
 using DIecast.Events;
+using DIecast.Events.Registration;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,7 +13,7 @@ using UnityEditor.Build.Reporting;
 using UnityEditor.Compilation;
 using UnityEditor.UnityLinker;
 
-namespace DIecast.Editor
+namespace DIecast.Editor.Processing
 {
     /// <summary>
     /// Hubの追加時に保持設定を手作業で更新せずに済むよう、ビルドごとに生成する。

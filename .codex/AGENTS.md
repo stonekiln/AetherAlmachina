@@ -21,7 +21,7 @@
 - ゲーム内で使うコードのルート名前空間は `AetherAlmachina` を維持する。
 - `Runtime` / `Editor` はフォルダや asmdef の役割名として使ってよいが、名前空間はプロジェクト名から始める。
 - Editor 拡張専用コードはゲーム実行時コードから分離する。
-- SPELs-DIecast の名前空間は `DIecast.Scopes`、`DIecast.Prefabs`、`DIecast.Events`、`DIecast.Lifetimes` に分ける。Editor 拡張・テストには `DIecast.Editor` を使う。各機能の所属は `Docs/SPELs-DIecast.md` を参照する。
+- SPELs-DIecast の名前空間は `DIecast.Scopes`、`DIecast.Prefabs`、`DIecast.Events`、`DIecast.Lifetimes` に分ける。Editor 拡張・テストには `DIecast.Editor` を使う。利用者のコードが型名を書く型は `DIecast.<柱>` に、書かない内部の型は機能ごとの下位名前空間（深さ3〜4）に置く。各機能の所属と規則は `Docs/SPELs-DIecast.md` を参照する。
 
 ## SPELs-DIecast の前提
 

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine.Pool;
 
-namespace DIecast.Lifetimes
+namespace DIecast.Lifetimes.Pooling.Storage
 {
     /// <summary>Unityのプールを使用し、貸出中と待機中の両方の個体を所有する。</summary>
     public sealed class LifetimePoolStorage<T> : IDisposable where T : class

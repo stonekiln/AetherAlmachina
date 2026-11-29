@@ -2,13 +2,37 @@
 
 SPEL は `Scopes`、`Prefabs`、`Events`、`Lifetimes` の頭文字です。末尾の `s` を加えて「スペルズ」と読みます。DIecast は依存性注入（DI）と、金型で形を作るダイキャスト（die-cast）に由来します。
 
-| 名前空間 | 役割 | 型と機能 |
+## 名前空間の深さの規則
+
+利用者のコードが型名を書く型は `DIecast.<柱>`（深さ2）に置き、`using` を短く保つ。型名を書かず、プロパティの戻り値や内部処理として触れるだけの型は、機能ごとの下位名前空間（深さ3、さらにその部品は深さ4）に置く。
+
+- 型名を書く型: 基底クラス、実装するインターフェイス、属性、コールバックの引数、注入・購読・発行する型、拡張メソッドを定義する型（`using` が無いと呼べない）、`Factory` のようにフィールドの型として書く型。
+- 型を足すときは、利用者が名前を書くかで置き場所を決める。浅い名前空間は増やさない。
+- `Factory`・`ActionFactory` は保存済みの Prefab・カタログに完全名（`DIecast.Prefabs.Factory`2[...]`）が残るため動かさない。`MoldMetadata`・`PrefabCatalog`・`MoldSceneBootstrap` は Script の GUID で参照されるので、名前空間を変えても保存データは壊れない（`m_EditorClassIdentifier` は表示用）。
+
+## 名前空間の一覧
+
+| 名前空間 | 役割 | 型 |
 |---|---|---|
-| `DIecast.Scopes` | 個体ごとの DI スコープの構築、依存の注入、所有関係 | `LifetimeObject`、`RootLifetimeScope`、`LifetimeOwnership`、`IInjectable`、`InjectableResolver`、`ContainerInstaller`、`ComponentRegister` |
-| `DIecast.Prefabs` | Prefab の事前処理、カタログ、Factory による生成 | `MoldAttribute`、`MoldMetadata`、`MoldSceneBootstrap`、`MoldObjects`、`MoldPath`、`PrefabCatalog`、`MoldEntry`、`MoldDependency`、`FactoryBinding`、`Factory`、`ActionFactory`、`IMoldFactory`、`ILifetimeSpawner`、`SpawnerBuilder`、`SpawnerInjector` |
-| `DIecast.Events` | 型付きのイベント通信、要求と応答、DI 登録 | `EventObject`、`RequestEvent`、`ResponseEvent`、`EventPort`、`EventExchanger`、`EventExchangerObservable`、`EventHubAttribute`、`EventHubMetadata`、`BuilderExtensions` 、`EventBusExtensions`、`EventHubRegistrationPlan` |
-| `DIecast.Lifetimes` | 使用開始・終了、購読の解除、返却と再利用 | `UsageLifetime`、`UsageLifetimeExtensions`、`LifecycleRunner`、`LifecycleParticipants`、`LifecycleCompletion`、`ViewContext`、`SubscriptionContext`、`LifecycleEventHub` とその要求イベント、ライフサイクル用インターフェイス、`LifetimeArguments`、`LifetimePool`、`LifetimePoolStorage` |
-| `DIecast.Editor` | Mold の焼き付け、Editor メニュー、ビルド処理、検証 | `MoldBaker`、`MoldBuildGuard`、`MoldCatalogWindow`、`LifetimeSceneProcessor`、`EventHubLinkerProcessor`、Editor テスト |
+| `DIecast.Scopes` | 個体ごとの DI スコープの構築、依存の注入、所有関係 | `LifetimeObject`、`IInjectable`、`InjectableResolver`、`ContainerInstaller`、`ComponentRegister`、`LifetimeOwnership` |
+| `DIecast.Scopes.Roots` | シーンの根になるスコープ（Bootstrap が作る） | `RootLifetimeScope` |
+| `DIecast.Prefabs` | Factory による生成、Mold の指定 | `MoldAttribute`、`Factory`、`ActionFactory`、`IMoldFactory`、`ILifetimeSpawner`、`SpawnerBuilder`、`MoldObjects` |
+| `DIecast.Prefabs.Molds` | Prefab に焼き付ける生成情報とシーンの起動処理 | `MoldMetadata`、`FactoryBinding`、`MoldSceneBootstrap` |
+| `DIecast.Prefabs.Catalogs` | シーンから到達できる Mold の一覧と、そのパス | `PrefabCatalog`、`MoldPath` |
+| `DIecast.Prefabs.Catalogs.Entries` | カタログの 1 行分のデータ | `MoldEntry`、`MoldDependency` |
+| `DIecast.Prefabs.Spawning` | スポナーへ生成情報を注入する内部処理 | `SpawnerInjector` |
+| `DIecast.Events` | 型付きのイベント通信、要求と応答、DI 登録 | `EventObject`、`RequestEvent`、`ResponseEvent`、`EventPort`、`EventExchanger`、`EventExchangerObservable`、`EventHubAttribute`、`BuilderExtensions`、`EventBusExtensions` |
+| `DIecast.Events.Registration` | EventHub の検査と登録計画 | `EventHubMetadata`、`EventHubRegistrationPlan` |
+| `DIecast.Lifetimes` | 使用期間の購読と、使用開始・終了の要求 | `UsageLifetime`、`UsageLifetimeExtensions`、`ViewContext`、`SubscriptionContext`、`IViewUpdatable`、`IUsageSubscriber`、`IReleasable`、`ISubscriberComponent`、`IViewUpdater`、`ISubscribingViewUpdater`、`LifecycleEventHub`、`ReleaseRequest`、`DestroyRequest`、`SpawnRequest` |
+| `DIecast.Lifetimes.Lifecycle` | 使用開始・終了を進める内部処理 | `LifecycleRunner`、`LifecycleState`、`LifecycleParticipants` |
+| `DIecast.Lifetimes.Lifecycle.Phases` | 段階ごとの完了通知 | `LifecycleCompletion`、`CompletionPhase` |
+| `DIecast.Lifetimes.Pooling` | 返却と再利用 | `LifetimePool`、`LifetimeArguments` |
+| `DIecast.Lifetimes.Pooling.Storage` | プールの貸出・待機の保管 | `LifetimePoolStorage` |
+| `DIecast.Editor` | Mold の焼き付け、ビルド・再生前の検証 | `MoldBaker`、`MoldBuildGuard`、`MoldPlayGuard` |
+| `DIecast.Editor.Processing` | アセット・シーン・ビルドへの処理 | `MoldAssetPostprocessor`、`LifetimeSceneProcessor`、`EventHubLinkerProcessor` |
+| `DIecast.Editor.Inspectors` | Inspector とウィンドウ | `MoldMetadataInspector`、`PrefabCatalogInspector`、`MoldCatalogWindow` |
+
+Editor のテストは `DIecast.Editor` に置く（パッケージ化では対象外）。
 
 `LifetimeObject` は DI スコープを作る基底型です。`UsageLifetime` は生成された個体の1回分の使用期間を表し、プールから同じ個体を取り出すたびに区切り直します。
 

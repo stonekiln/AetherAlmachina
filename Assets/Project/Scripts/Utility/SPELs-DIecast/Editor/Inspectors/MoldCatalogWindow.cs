@@ -1,9 +1,12 @@
 using DIecast.Prefabs;
+using DIecast.Prefabs.Catalogs;
+using DIecast.Prefabs.Catalogs.Entries;
+using DIecast.Prefabs.Molds;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace DIecast.Editor
+namespace DIecast.Editor.Inspectors
 {
     public sealed class MoldCatalogWindow : EditorWindow
     {

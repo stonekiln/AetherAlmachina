@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace DIecast.Events
+namespace DIecast.Events.Registration
 {
     sealed class EventHubRegistrationPlan
     {

@@ -1,8 +1,11 @@
-using DIecast.Scopes;
 using DIecast.Lifetimes;
+using DIecast.Lifetimes.Pooling;
+using DIecast.Prefabs.Catalogs;
+using DIecast.Scopes;
+using DIecast.Scopes.Roots;
 using System;
 using UnityEngine;
-namespace DIecast.Prefabs
+namespace DIecast.Prefabs.Molds
 {
     [DefaultExecutionOrder(-10000)]
     [DisallowMultipleComponent]

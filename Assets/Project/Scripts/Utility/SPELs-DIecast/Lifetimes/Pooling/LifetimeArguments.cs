@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using VContainer;
 
-namespace DIecast.Lifetimes
+namespace DIecast.Lifetimes.Pooling
 {
     /// <summary>コンテナを構築し直さず、ファクトリー引数だけを差し替える。</summary>
     public sealed class LifetimeArguments

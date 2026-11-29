@@ -1,4 +1,5 @@
 using DIecast.Lifetimes;
+using DIecast.Lifetimes.Pooling;
 using System;
 using VContainer;
 
