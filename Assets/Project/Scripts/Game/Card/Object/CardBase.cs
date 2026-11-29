@@ -27,7 +27,7 @@ namespace AetherAlmachina.Card.Object
             resolver.Inject(out skillData);
             resolver.Inject(out selector);
             resolver.Inject(out lifecycle);
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
 
         public void Initialize()

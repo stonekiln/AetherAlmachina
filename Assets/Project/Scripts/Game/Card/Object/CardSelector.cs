@@ -29,7 +29,7 @@ namespace AetherAlmachina.Card.Object
             resolver.Inject(out CardActive);
             resolver.Inject(out parent);
             resolver.Inject(out design);
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
 
         /// <summary>

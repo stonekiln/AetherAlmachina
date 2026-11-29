@@ -38,7 +38,7 @@ namespace AetherAlmachina.ActGauge.Pointer
             resolver.Inject(out spawnerData);
 
             resolver.Inject(out lifecycle);
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
         /// <summary>
         /// 初期化処理
@@ -82,7 +82,7 @@ namespace AetherAlmachina.ActGauge.Pointer
                 LifecycleEventHub currentEvents = lifecycle;
                 owner.destroyCancellationToken.Register(() => currentEvents.Release.OnNext(new())).AddTo(context.Lifetime);
             }
-            context.Subscribed.SubscribeLifecycle(Activate, context.Fail);
+            context.Subscribed.Subscribe(Activate);
         }
 
         public void Activate()

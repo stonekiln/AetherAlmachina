@@ -54,7 +54,7 @@
 ## Lifetime とイベント購読
 
 - `LifetimeObject` はスコープの作成、DI 登録、Injectable への注入、子オブジェクトの有効化を管理する。
-- `Injection`は依存インスタンスの代入だけにする。使用開始はスコープ内の全対象をInjection → Injected → UpdateView → UpdatedView → Subscribe → Subscribed → 表示有効化の順に進める。必要な完了処理はSubscribeLifecycleで登録し、同期コールバックの失敗をFailへ戻す。必要なインターフェイスだけを実装する。
+- `Injection`は依存インスタンスの代入だけにする。使用開始はスコープ内の全対象をInjection → Injected → UpdateView → UpdatedView → Subscribe → Subscribed → 表示有効化の順に進める。必要な完了処理は各完了通知の `Subscribe(Action)` で登録する。同期コールバックの例外は開始処理に戻る。必要なインターフェイスだけを実装する。
 - 使用ごとの購読は `Subscribe(SubscriptionContext context)` 内で `.AddTo(context.Lifetime)` に登録する。登録済みの購読を解除してから `Release` を実行する。個体全体の寿命が必要な購読は `AddTo(this)` を使える。
 - `LifecycleEventHub`はRootと各LifetimeObjectに自動登録される。Release要求はRegisterPooledで生成した個体をプールへ返し、それ以外は最終破棄する。Destroy要求は最終破棄、Spawn要求は既存ファクトリーの実行を行う。プールは親スコープとファクトリーごとに分け、空なら新規生成する。詳細は `Docs/Pooling.md` を参照する。
 - ActivePoint、BindPoint、EndPoint、resolver.Bindは廃止。詳細と使用例は `Docs/Lifecycle.md` を参照する。

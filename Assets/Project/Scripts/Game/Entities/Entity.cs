@@ -45,7 +45,7 @@ namespace AetherAlmachina.Entities
             LockOn = lockOn;
             Interaction = interaction;
             LayoutIndexSet = layoutIndexSet;
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
 
         public virtual void Initialize()
@@ -67,7 +67,7 @@ namespace AetherAlmachina.Entities
                 Debug.Log(gameObject.name + "が死亡しました。");
                 lifecycle.Release.OnNext(new());
             }).AddTo(context.Lifetime);
-            context.Subscribed.SubscribeLifecycle(Activate, context.Fail);
+            context.Subscribed.Subscribe(Activate);
         }
 
         public virtual void Activate()

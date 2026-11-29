@@ -22,23 +22,25 @@
 public void Injection(InjectableResolver resolver)
 {
     resolver.Inject(out skill);
-    resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+    resolver.Injected.Subscribe(Initialize);
 }
 
 public void UpdateView(ViewContext context)
 {
     Draw(skill);
-    context.UpdatedView.SubscribeLifecycle(AlignToOtherViews, context.Fail);
+    context.UpdatedView.Subscribe(AlignToOtherViews);
 }
 
 public void Subscribe(SubscriptionContext context)
 {
     damageEvent.Subscribe(OnDamage).AddTo(context.Lifetime);
-    context.Subscribed.SubscribeLifecycle(Begin, context.Fail);
+    context.Subscribed.Subscribe(Begin);
 }
 ```
 
-3つの完了通知は、使用ごとに独立した読み取り専用のR3 `Observable<Unit>`。登録順に一度だけ呼び出し、完了後の登録には値を再配信しない。途中で終了要求が届いた場合、未実行の完了処理は取り消す。初期化の例外で有効化を中止するには、例のように `SubscribeLifecycle` を使う。通常のR3の `Subscribe(onNext)` だけを使った場合はR3の既定の例外処理に従う。通知の対象はメインスレッドで同期的に完了する処理。`UpdatedView` はUnityのフレーム描画やCanvasのレイアウト計算完了を表さない。
+`LifecycleCompletion.Subscribe(Action)` は、段階が正常に完了すると登録順に一度だけ同期実行する。返された `IDisposable` で事前に解除できる。終了要求が届くと残りの登録は取り消され、完了後に登録しても呼び出されない。コールバック内の例外は開始処理に戻り、後続処理と表示の有効化を中止する。
+
+R3の演算子やストリームの終了通知が必要な場合は `AsObservable()` を使う。段階の成功は `OnNext`、ストリームの終了は `OnCompleted` で通知する。通知の対象はメインスレッドで同期的に完了する処理。`UpdatedView` は各対象の `UpdateView` が戻った時点を表す。
 
 Playerでは先にEntityがデッキを準備し、その後でHandControllerが初期手札を引く。シーンのStageSpawner.Startは従来どおり。管理外のSetActiveや別スコープとの通知順にはこの保証は及ばない。Editorのプレビューは今回の対象外。
 

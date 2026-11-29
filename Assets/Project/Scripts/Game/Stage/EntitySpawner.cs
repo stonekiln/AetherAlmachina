@@ -46,7 +46,7 @@ namespace AetherAlmachina.Stage
 
             resolver.Inject(out friendlyLayoutEvent);
             resolver.Inject(out hostileLayoutEvent);
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
         public void Initialize() => Data = new(settings.Friendly.Entities, settings.Hostile.Entities);
 
@@ -60,7 +60,7 @@ namespace AetherAlmachina.Stage
         public void Subscribe(SubscriptionContext context)
         {
             targeting = context.Lifetime;
-            context.Subscribed.SubscribeLifecycle(Activate, context.Fail);
+            context.Subscribed.Subscribe(Activate);
         }
 
         public void Activate()

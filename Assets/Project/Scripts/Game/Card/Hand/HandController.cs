@@ -37,7 +37,7 @@ namespace AetherAlmachina.Card.Hand
             resolver.Inject(out CardActive);
             resolver.Inject(out SkillActivate);
             owner = resolver.GetComponent<Player>();
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
 
         public void Initialize()
@@ -52,7 +52,7 @@ namespace AetherAlmachina.Card.Hand
             CardActive.Select.Subscribe(log => log.Data.SetSelect(Select(log.Index))).AddTo(context.Lifetime);
             CardActive.Cancel.Subscribe(log => log.Data.SetSelect(!SelectCancel(log.Index))).AddTo(context.Lifetime);
             CardActive.Invoke.Subscribe(_ => Invoke()).AddTo(context.Lifetime);
-            context.Subscribed.SubscribeLifecycle(Activate, context.Fail);
+            context.Subscribed.Subscribe(Activate);
         }
 
         public void Activate()

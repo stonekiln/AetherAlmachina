@@ -21,7 +21,7 @@ namespace AetherAlmachina.Card.Object
         public void Injection(InjectableResolver resolver)
         {
             resolver.Inject(out parent);
-            resolver.Injected.SubscribeLifecycle(Initialize, resolver.Fail);
+            resolver.Injected.Subscribe(Initialize);
         }
 
         /// <summary>
