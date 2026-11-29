@@ -69,9 +69,3 @@ EditorのEnter Play Mode SettingsではReload Sceneを有効にする。Reload D
 Injection → Injected → UpdateView → UpdatedView → Subscribe → Subscribed → 表示の順に進める。終了時の購読解除・逆順Release・引数クリア・Pool再利用は維持する。実行時に階層を再探索せず、保存済みの各フェーズ配列を使用する。コンポーネントのDI登録も保存済み一覧から選択する。VContainer内部のDI解決処理は引き続き存在する。
 
 実行後のAddComponent・子追加への追従、非同期ロード、Addressables、外部MOD、Roslyn Analyzerは今回の対象外。明示Prefabを渡す旧Register/Action/Funcオーバーロードは移行・既存テスト用に残す。通常のゲームコードはMold付きFactoryを使う。
-
-## 初回移行
-
-Unityを閉じて配布ZIPのInstall.ps1を適用後、Unityのコンパイルを待ち、`DIVFactor/Migrate legacy prefabs and rebuild`を一度実行する。EntityObject・SkillCard・StageをResources外へGUIDを維持して移動する。旧LifetimeScopes.prefabはDIVFactorLegacyへ移し、VContainerSettingsの旧RootLifetimeScope指定を解除する。生成データのあるシーンを保存する。以降はPlay/ビルド前に自動検証する。
-
-このメニューはアセットと設定を変更する。Gitの作業ツリーを確認してから使い、戻す場合はPrefab移動、追加metadata、シーン、カタログ、設定の変更も一緒に戻す。ZIPのRestore.ps1はソース更新用で、Unityでのアセット変更の巻き戻しは行わない。
