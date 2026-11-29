@@ -72,7 +72,7 @@ namespace AetherAlmachina.Editor.DIVFactor
         static Dictionary<string, string> Index()
         {
             if (!AssetDatabase.IsValidFolder(PrefabRoot))
-                throw new BuildFailedException("DIVFactor/Migrate legacy prefabs and rebuild を一度実行してください。");
+                throw new BuildFailedException("Moldを置くフォルダがありません。作成してください: " + PrefabRoot);
             Dictionary<string, string> index = new(StringComparer.Ordinal);
             HashSet<string> portableNames = new(StringComparer.OrdinalIgnoreCase);
             foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { PrefabRoot }))
@@ -94,7 +94,7 @@ namespace AetherAlmachina.Editor.DIVFactor
             {
                 VContainerSettings settings = AssetDatabase.LoadAssetAtPath<VContainerSettings>(AssetDatabase.GUIDToAssetPath(guid));
                 if (settings && settings.RootLifetimeScope is RootLifetimeScope)
-                    throw new BuildFailedException("旧RootLifetimeScope設定があります。DIVFactor/Migrate legacy prefabs and rebuildを実行してください。");
+                    throw new BuildFailedException("VContainerSettingsのRootLifetimeScopeにDIVFactorのRootLifetimeScopeが設定されています。Rootはシーンのデータから作られるため、この設定を解除してください: " + AssetDatabase.GetAssetPath(settings));
             }
             HashSet<string> playerAssemblies = new(CompilationPipeline.GetAssemblies(AssembliesType.Player).Select(assembly => assembly.name));
             HashSet<string> paths = new(index.Keys, StringComparer.Ordinal);
@@ -301,93 +301,6 @@ namespace AetherAlmachina.Editor.DIVFactor
             if (!expected.Select(entry => entry.Path).SequenceEqual(catalog.Entries.Select(entry => entry.Path)))
                 throw new BuildFailedException("シーンとカタログが一致しません。シーンを保存して再構築してください: " + scene.path);
             StampScene(scene, catalog, index);
-        }
-
-
-        // 外部インストーラーから呼び、シーンへの初回設定も保存して完了させる。
-        public static void SetupProjectFromPackage()
-        {
-            string[] arguments = Environment.GetCommandLineArgs();
-            string token = null;
-            for (int index = 0; index + 1 < arguments.Length; index++)
-                if (arguments[index] == "-divfactorSetupToken") token = arguments[index + 1];
-            if (string.IsNullOrEmpty(token)) throw new BuildFailedException("導入処理の識別子がありません。");
-            string reportPath = Path.Combine("Library", "DIVFactorInstaller", "SetupResult.json");
-            Directory.CreateDirectory(Path.GetDirectoryName(reportPath));
-            PackageSetupResult result = new() { token = token, status = "failed", scenes = Array.Empty<string>() };
-            try
-            {
-                MigrateLegacyPrefabs();
-                result.scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).Distinct().ToArray();
-                foreach (string scenePath in result.scenes)
-                {
-                    Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
-                    RebuildOpenScenes();
-                    if (!EditorSceneManager.SaveScene(scene))
-                        throw new BuildFailedException("シーンを保存できません: " + scenePath);
-                }
-                AssetDatabase.SaveAssets();
-                result.status = "success";
-                Debug.Log("DIVFactorの導入とビルド対象シーンの保存が完了しました。");
-            }
-            catch (Exception exception) { result.message = exception.ToString(); throw; }
-            finally { File.WriteAllText(reportPath, JsonUtility.ToJson(result, true), new System.Text.UTF8Encoding(false)); }
-        }
-
-        [Serializable]
-        sealed class PackageSetupResult
-        {
-            public string token;
-            public string status;
-            public string message;
-            public string[] scenes;
-        }
-
-        [MenuItem("DIVFactor/Migrate legacy prefabs and rebuild")]
-        public static void MigrateLegacyPrefabs()
-        {
-            if (EditorApplication.isPlaying) throw new InvalidOperationException("Editモードで実行してください。");
-            foreach (string folder in new[] { "EntityObject", "SkillCard", "Stage" })
-            {
-                if (AssetDatabase.IsValidFolder("Assets/Project/Resources/" + folder) && AssetDatabase.IsValidFolder(PrefabRoot + "/" + folder))
-                    throw new BuildFailedException("移動先が既にあります。手動で統合してください: " + PrefabRoot + "/" + folder);
-            }
-            if (AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/Resources/LifetimeScopes.prefab") &&
-                AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Project/DIVFactorLegacy/LifetimeScopes.prefab"))
-                throw new BuildFailedException("旧Rootの移動先が既にあります。先に重複を解消してください。");
-            Directory.CreateDirectory(PrefabRoot);
-            AssetDatabase.Refresh();
-            foreach (string folder in new[] { "EntityObject", "SkillCard", "Stage" })
-            {
-                string source = "Assets/Project/Resources/" + folder;
-                string destination = PrefabRoot + "/" + folder;
-                if (!AssetDatabase.IsValidFolder(source)) continue;
-                if (AssetDatabase.IsValidFolder(destination))
-                    throw new BuildFailedException("移動先が既にあります。手動で統合してください: " + destination);
-                string failure = AssetDatabase.MoveAsset(source, destination);
-                if (!string.IsNullOrEmpty(failure)) throw new BuildFailedException(failure);
-            }
-            string oldRoot = "Assets/Project/Resources/LifetimeScopes.prefab";
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(oldRoot))
-            {
-                Directory.CreateDirectory("Assets/Project/DIVFactorLegacy");
-                AssetDatabase.Refresh();
-                string failure = AssetDatabase.MoveAsset(oldRoot, "Assets/Project/DIVFactorLegacy/LifetimeScopes.prefab");
-                if (!string.IsNullOrEmpty(failure)) throw new BuildFailedException(failure);
-            }
-            foreach (string guid in AssetDatabase.FindAssets("t:VContainerSettings"))
-            {
-                VContainerSettings settings = AssetDatabase.LoadAssetAtPath<VContainerSettings>(AssetDatabase.GUIDToAssetPath(guid));
-                if (settings && settings.RootLifetimeScope is RootLifetimeScope)
-                {
-                    settings.RootLifetimeScope = null;
-                    EditorUtility.SetDirty(settings);
-                }
-            }
-            AssetDatabase.SaveAssets();
-            RebuildOpenScenes();
-            PrepareBuild(EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path));
-            Debug.Log("DIVFactorの移行と事前生成が完了しました。変更されたシーンを保存してください。");
         }
     }
 
