@@ -519,7 +519,7 @@ GameObject:
   - component: {fileID: 1754117731}
   - component: {fileID: 1754117730}
   m_Layer: 0
-  m_Name: '[DIVFactor] Scene Data'
+  m_Name: '[SPELs-DIecast] Scene Data'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -536,7 +536,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DIVFactor.Mold.MoldMetadata
+  m_EditorClassIdentifier: Assembly-CSharp::DIecast.Prefabs.MoldMetadata
   format: 2
   components:
   - {fileID: 410087042}
@@ -553,7 +553,7 @@ MonoBehaviour:
   bindings:
   - owner: {fileID: 300908345}
     fieldName: spawner
-    factoryType: DIVFactor.Spawner.ActionFactory`1[[AetherAlmachina.Stage.StageSettingsAsset,
+    factoryType: DIecast.Prefabs.ActionFactory`1[[AetherAlmachina.Stage.StageSettingsAsset,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], Assembly-CSharp,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: Stage/Debug
@@ -568,7 +568,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 603d25950bcf46b19067f473072bd0b5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DIVFactor.Mold.MoldSceneBootstrap
+  m_EditorClassIdentifier: Assembly-CSharp::DIecast.Prefabs.MoldSceneBootstrap
   metadata: {fileID: 1754117730}
   catalog: {fileID: 11400000, guid: 869985b7b7f394147ab1b41aa34fad6a, type: 2}
 --- !u!4 &1754117732

@@ -1,9 +1,11 @@
 # Mold属性・Factory・事前生成カタログ
 
+Mold は「パラメータ注入前の抽象化プレハブ」です。SPELs-DIecast では、生成情報を事前に焼き付けた Prefab を Factory が引数付きで利用します。関連型は `DIecast.Prefabs` にあります。[名前空間の一覧](SPELs-DIecast.md)
+
 ## 登録と使用
 
 ```csharp
-using DIVFactor.Spawner;
+using DIecast.Prefabs;
 
 public class CardSpawner : MonoBehaviour, ILifetimeSpawner
 {
@@ -38,11 +40,11 @@ public void SpawnConfigure(SpawnerBuilder builder)
 
 ## フォルダと自動更新
 
-管理フォルダは`Assets/Project/DIVFactorPrefabs`。例のパスは`Assets/Project/DIVFactorPrefabs/SkillCard/CardBase.prefab`に対応する。先頭`./`、拡張子、空要素、`.`、`..`は禁止。`Path.Combine`等のバックスラッシュは`/`に正規化する。キーは大小文字を区別するが、移植時の衝突を防ぐため大小文字だけ違うPrefabは登録できない。
+管理フォルダは`Assets/Project/SPELs-DIecastPrefabs`。例のパスは`Assets/Project/SPELs-DIecastPrefabs/SkillCard/CardBase.prefab`に対応する。先頭`./`、拡張子、空要素、`.`、`..`は禁止。`Path.Combine`等のバックスラッシュは`/`に正規化する。キーは大小文字を区別するが、移植時の衝突を防ぐため大小文字だけ違うPrefabは登録できない。
 
-管理フォルダ内のPrefab追加・変更、スクリプト再コンパイル後に、ルートへ`MoldMetadata`を追加・更新する。非アクティブな子も含めて取得し、Spawner、Injection、UpdateView、Subscribe、Releaseの参照配列とFactory対応表を保存する。完了フックは使用時に登録するので保存しない。旧形式のPrefabとシーンはEditorの既存の再生成処理で形式2へ更新する。配列はprivateのシリアライズフィールド。Inspectorには読み取り専用の一覧を表示する。`DIVFactor/Mold catalog`で全Prefab、実行用カタログ、各Moldの参照元を確認できる。
+管理フォルダ内のPrefab追加・変更、スクリプト再コンパイル後に、ルートへ`MoldMetadata`を追加・更新する。非アクティブな子も含めて取得し、Spawner、Injection、UpdateView、Subscribe、Releaseの参照配列とFactory対応表を保存する。完了フックは使用時に登録するので保存しない。旧形式のPrefabとシーンはEditorの既存の再生成処理で形式2へ更新する。配列はprivateのシリアライズフィールド。Inspectorには読み取り専用の一覧を表示する。`SPELs-DIecast/Mold catalog`で全Prefab、実行用カタログ、各Moldの参照元を確認できる。
 
-Play直前とビルド直前にも再生成し、不備があれば停止する。手動更新は`DIVFactor/Rebuild open scenes`。Prefab Variant/Nested PrefabはLoadPrefabContentsで取得した実効構成を保存する。子のMoldMetadataを二重にライフサイクル対象とせず、生成するPrefab全体の実際のコンポーネント参照を保存する。Unity上でのVariant/Nestedの回帰確認は導入時に行うこと。
+Play直前とビルド直前にも再生成し、不備があれば停止する。手動更新は`SPELs-DIecast/Rebuild open scenes`。Prefab Variant/Nested PrefabはLoadPrefabContentsで取得した実効構成を保存する。子のMoldMetadataを二重にライフサイクル対象とせず、生成するPrefab全体の実際のコンポーネント参照を保存する。Unity上でのVariant/Nestedの回帰確認は導入時に行うこと。
 
 EditorのEnter Play Mode SettingsではReload Sceneを有効にする。Reload Domainは任意。SceneのAwakeを省略する設定には対応せず、Play前に診断する。
 
@@ -50,11 +52,11 @@ EditorのEnter Play Mode SettingsではReload Sceneを有効にする。Reload D
 
 シーンの全Spawnerを探索起点とし、FactoryのMold依存を再帰的に収集する。複数の起点を統合し、既訪問のMoldは再探索しない。循環も許容するが、実際のゲーム処理による無限Spawnを防ぐ機能ではない。
 
-`Assets/Project/DIVFactorGenerated/Catalog_<Scene GUID>.asset`に、シーンから到達できるMoldだけを保存する。カタログはScriptableObjectアセットである。SceneとPrefabの参照元を文字列で記録し、全Prefabへの参照を持つEditor専用の一覧アセットは作らない。未使用PrefabがResources外にあり、ほかのScene・Prefab・preloaded assets等からも参照されていなければ、通常のPlayerビルドへの収録経路がなくなる。Variantの基底PrefabなどUnityのアセット依存は別途含まれ得る。
+`Assets/Project/SPELs-DIecastGenerated/Catalog_<Scene GUID>.asset`に、シーンから到達できるMoldだけを保存する。カタログはScriptableObjectアセットである。SceneとPrefabの参照元を文字列で記録し、全Prefabへの参照を持つEditor専用の一覧アセットは作らない。未使用PrefabがResources外にあり、ほかのScene・Prefab・preloaded assets等からも参照されていなければ、通常のPlayerビルドへの収録経路がなくなる。Variantの基底PrefabなどUnityのアセット依存は別途含まれ得る。
 
 ビルド時に処理中のSceneへ`MoldSceneBootstrap`と事前生成データを設定し、対応するカタログを参照させる。標準ビルドは有効なBuild Settingsシーンを準備する。カスタムビルドで異なるScene一覧を渡す場合は、先に`MoldBaker.PrepareBuild(options.scenes)`を呼ぶ。ビルド処理内でアセットを再保存せず、事前生成済みカタログとの整合を検証してからSceneへ設定する。
 
-`DIVFactor.MoldObjects.Load("SkillCard/CardBase")`は、ロード済みシーンのカタログからPrefabのGameObject参照を辞書検索して返す。ディスクの個別ロードや複製を行うAPIではない。Prefabの直接参照を持つカタログをSceneが読み込む際にUnityが依存アセットを扱うため、Factoryを呼ぶまで個別ロードを遅延する方式ではない。辞書検索はResources.Load自体を高速化する仕組みではない。パス文字列によるLoadだけをコードに追加しても、自動収録の起点にはならない。
+`DIecast.Prefabs.MoldObjects.Load("SkillCard/CardBase")`は、ロード済みシーンのカタログからPrefabのGameObject参照を辞書検索して返す。ディスクの個別ロードや複製を行うAPIではない。Prefabの直接参照を持つカタログをSceneが読み込む際にUnityが依存アセットを扱うため、Factoryを呼ぶまで個別ロードを遅延する方式ではない。辞書検索はResources.Load自体を高速化する仕組みではない。パス文字列によるLoadだけをコードに追加しても、自動収録の起点にはならない。
 
 加算ロードではカタログを統合し、同一パス・同一Prefabの共有を許可する。異なるPrefabの同一パスはエラー。Sceneの終了時は、そのSceneの登録だけを外す。
 

@@ -1,7 +1,7 @@
 using AetherAlmachina.Skill;
 using DConfig.ActPointerLife;
-using DIVFactor.Injectable;
-using DIVFactor.Spawner;
+using DIecast.Scopes;
+using DIecast.Prefabs;
 using UnityEngine;
 
 namespace AetherAlmachina.ActGauge.Pointer

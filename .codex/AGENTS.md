@@ -21,13 +21,14 @@
 - ゲーム内で使うコードのルート名前空間は `AetherAlmachina` を維持する。
 - `Runtime` / `Editor` はフォルダや asmdef の役割名として使ってよいが、名前空間はプロジェクト名から始める。
 - Editor 拡張専用コードはゲーム実行時コードから分離する。
+- SPELs-DIecast の名前空間は `DIecast.Scopes`、`DIecast.Prefabs`、`DIecast.Events`、`DIecast.Lifetimes` に分ける。Editor 拡張・テストには `DIecast.Editor` を使う。各機能の所属は `Docs/SPELs-DIecast.md` を参照する。
 
-## DIVFactor の前提
+## SPELs-DIecast の前提
 
-- `Assets/Project/Scripts/Utility/DIVFactor` には、このプロジェクト固有の DI + イベント駆動フレームワークがある。
-- DIVFactor は VContainer の DI スコープと R3 のイベントを併用する。
+- `Assets/Project/Scripts/Utility/SPELs-DIecast` には、このプロジェクト固有の DI + イベント駆動フレームワークがある。
+- SPELs-DIecast は VContainer の DI スコープと R3 のイベントを併用する。
 - 機能単位のイベントは `EventPort<TEvent>` を Singleton 登録し、必要なスクリプトへ DI で注入する。
-- 全てのイベントメッセージは `DIVFactor.Event.EventObject` を継承する record として定義する。
+- 全てのイベントメッセージは `DIecast.Events.EventObject` を継承する record として定義する。
 - Request/Response 型のイベント連結には `EventExchanger<TReq, TRes>` と `Switch` 拡張を使う。
 
 ## DI 設定の置き場所
@@ -41,7 +42,7 @@
 - イベント定義は各スコープの `Event` フォルダに置く。
 - スコープ固有の `LifetimeObject` 派生クラスは、該当スコープのフォルダに置く。
 
-## DIVFactor で機能を追加するときの手順
+## SPELs-DIecast で機能を追加するときの手順
 
 1. まず、その機能がどの DI スコープに属するかを決める。
 2. 新しいイベントが必要なら、該当する `DependencyConfig/<Scope>/Event` に `EventObject` 派生 record を追加する。
@@ -95,12 +96,12 @@ foreach (MonoBehaviour component in metadata.Components)
 
 ## 既存コードを変更・レビューするときの注意
 
-1.  既存の DIVFactor の流れを崩さない。新しい Singleton や static 状態を増やす前に、既存の EventPort + DI で表現できないか確認する。
+1.  既存の SPELs-DIecast の流れを崩さない。新しい Singleton や static 状態を増やす前に、既存の EventPort + DI で表現できないか確認する。
 2.  関数など機能はイベントでラップし、インジェクトによって外部に呼び出すこと。
 3.  外部に露出する役割が単一であるように実装すること。
 4.  原則クラスのメンバはprivateととし、外部からアクセス可能とする場合はゲッターなど読み取り専用にすること。
 5.  原則一つのクラスに対して二つ以上のpublicメソッドを実装してはならない。
-6.  但し第5則より第3則を優先し、複数あっても役割が単一である場合はその限りではない。(特にDIVFactor由来のインターフェイスなど初期化や生成に必ず必要なメソッドは第5則に抵触するメソッドとしてカウントしなくて良い)
+6.  但し第5則より第3則を優先し、複数あっても役割が単一である場合はその限りではない。(特にSPELs-DIecast由来のインターフェイスなど初期化や生成に必ず必要なメソッドは第5則に抵触するメソッドとしてカウントしなくて良い)
 7.  DependencyConfig を変更したら、そのイベントや Component がどの Runtime クラスで注入されるかまで確認する。
-8.  `Assets/Project/Scripts/Utility/DIVFactor` 本体は基盤コードなので、ゲーム機能追加のために安易に変更しない。変更する場合は影響範囲を広めに確認する。
+8.  `Assets/Project/Scripts/Utility/SPELs-DIecast` 本体は基盤コードなので、ゲーム機能追加のために安易に変更しない。変更する場合は影響範囲を広めに確認する。
 9.  コメント、変数名、フォルダ構成のリファクタリングは、Unity の serialized reference や inspector 表示に影響する可能性を考慮する。

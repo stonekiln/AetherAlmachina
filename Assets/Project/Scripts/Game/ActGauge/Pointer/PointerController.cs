@@ -1,8 +1,8 @@
 using AetherAlmachina.Entities.Parameter;
 using AetherAlmachina.Skill;
 using DG.Tweening;
-using DIVFactor.Injectable;
-using DIVFactor.Lifecycle;
+using DIecast.Scopes;
+using DIecast.Lifetimes;
 using UnityEngine;
 
 namespace AetherAlmachina.ActGauge.Pointer

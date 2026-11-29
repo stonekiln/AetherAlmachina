@@ -1,5 +1,5 @@
 using DConfig.StageLife.Event;
-using DIVFactor.Lifecycle;
+using DIecast.Lifetimes;
 using R3;
 
 namespace AetherAlmachina.Stage

@@ -2,7 +2,7 @@ using AetherAlmachina.Card.Hand;
 using AetherAlmachina.Cost;
 using AetherAlmachina.Entities.Faction;
 using DConfig.EntityLife.Event;
-using DIVFactor.Lifetime;
+using DIecast.Scopes;
 
 namespace DConfig.PlayerLife
 {

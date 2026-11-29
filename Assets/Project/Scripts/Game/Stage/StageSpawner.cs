@@ -1,5 +1,5 @@
 using DConfig.StageLife;
-using DIVFactor.Spawner;
+using DIecast.Prefabs;
 using UnityEngine;
 
 namespace AetherAlmachina.Stage

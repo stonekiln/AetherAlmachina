@@ -1,5 +1,5 @@
 using AetherAlmachina.Card.Object;
-using DIVFactor.Lifetime;
+using DIecast.Scopes;
 
 namespace DConfig.CardLife
 {

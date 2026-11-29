@@ -1,4 +1,4 @@
-# DIVFactorの使用期間
+# SPELs-DIecastの使用期間
 
 個体の構築と一回の使用を分ける。RegisterPooledで生成した個体はGameObjectと固定DIコンテナを保持し、ファクトリー引数と使用期間を差し替えて再使用する。通常のRegisterは毎回生成する。廃止したArgument属性や抽象MonoBehaviourへの変更は導入しない。プーリングの詳細はPooling.mdを参照する。
 

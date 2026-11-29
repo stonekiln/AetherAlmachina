@@ -1,5 +1,5 @@
 using AetherAlmachina.Entities.Brain;
-using DIVFactor.Injectable;
+using DIecast.Scopes;
 
 namespace AetherAlmachina.Entities.Faction
 {

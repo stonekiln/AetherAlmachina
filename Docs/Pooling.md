@@ -1,4 +1,4 @@
-# DIVFactorのプーリング
+# SPELs-DIecastのプーリング
 
 ## 対象と登録
 

@@ -1,7 +1,7 @@
 using AetherAlmachina.Entities;
 using DConfig.StageLife.Event;
-using DIVFactor.Event;
-using DIVFactor.Injectable;
+using DIecast.Events;
+using DIecast.Scopes;
 using System.Collections.Generic;
 using UnityEngine;
 

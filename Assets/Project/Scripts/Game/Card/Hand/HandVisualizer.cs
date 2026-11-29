@@ -1,8 +1,8 @@
 using AetherAlmachina.Card.Object;
 using AetherAlmachina.Skill;
 using DConfig.CardLife;
-using DIVFactor.Injectable;
-using DIVFactor.Spawner;
+using DIecast.Scopes;
+using DIecast.Prefabs;
 using R3;
 using System.Collections.Generic;
 using System.Linq;
