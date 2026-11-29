@@ -59,7 +59,8 @@
     "dotnet.defaultSolution": "AetherAlmachina.slnx",
     "cSpell.words": [
         "Almachina",
-        "asmdef"
+        "asmdef",
+        "DIecast"
     ],
     "csharpOrganizeUsings.sortOrder": "",
     "csharpOrganizeUsings.splitGroups": false,
