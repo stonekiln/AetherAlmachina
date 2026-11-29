@@ -1,6 +1,10 @@
-using DIecast.Scopes;
 using DIecast.Lifetimes;
+using DIecast.Lifetimes.Pooling;
 using DIecast.Prefabs;
+using DIecast.Prefabs.Catalogs;
+using DIecast.Prefabs.Catalogs.Entries;
+using DIecast.Prefabs.Molds;
+using DIecast.Scopes;
 using NUnit.Framework;
 using System;
 using System.Collections;

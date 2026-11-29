@@ -1,3 +1,6 @@
+using DIecast.Prefabs.Catalogs;
+using DIecast.Prefabs.Catalogs.Entries;
+using DIecast.Prefabs.Molds;
 using System;
 using System.Collections.Generic;
 using UnityEngine;

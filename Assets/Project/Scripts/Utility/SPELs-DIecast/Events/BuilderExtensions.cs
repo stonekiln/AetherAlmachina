@@ -1,3 +1,4 @@
+using DIecast.Events.Registration;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;

@@ -1,8 +1,9 @@
-using DIecast.Scopes;
 using DIecast.Lifetimes;
+using DIecast.Lifetimes.Pooling;
+using DIecast.Scopes;
 using System;
 using VContainer;
-namespace DIecast.Prefabs
+namespace DIecast.Prefabs.Spawning
 {
     public sealed class SpawnerInjector<TScope> where TScope : LifetimeObject
     {

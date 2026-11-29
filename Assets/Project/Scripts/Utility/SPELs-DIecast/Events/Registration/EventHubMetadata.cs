@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
 
-namespace DIecast.Events
+namespace DIecast.Events.Registration
 {
     /// <summary>
     /// 実行時登録とビルド前検証で共有する、型ごとの不変な解析結果。

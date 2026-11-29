@@ -1,5 +1,9 @@
-using DIecast.Scopes;
 using DIecast.Prefabs;
+using DIecast.Prefabs.Catalogs;
+using DIecast.Prefabs.Catalogs.Entries;
+using DIecast.Prefabs.Molds;
+using DIecast.Scopes;
+using DIecast.Scopes.Roots;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -57,7 +61,7 @@ namespace DIecast.Editor
                 Type[] parameters = returnsValue ? genericArguments.Take(genericArguments.Length - 1).ToArray() : genericArguments;
                 if (parameters.Distinct().Count() != parameters.Length)
                     throw new BuildFailedException(location + ": 同じ型の引数は複数指定できません。意味ごとの型で包んでください。");
-                if (parameters.Any(parameter => parameter == typeof(global::DIecast.Lifetimes.LifetimeArguments) || parameter == typeof(global::DIecast.Lifetimes.LifecycleEventHub)))
+                if (parameters.Any(parameter => parameter == typeof(global::DIecast.Lifetimes.Pooling.LifetimeArguments) || parameter == typeof(global::DIecast.Lifetimes.LifecycleEventHub)))
                     throw new BuildFailedException(location + ": SPELs-DIecast管理用の型を引数にできません。");
                 if (!factoryNames.Add(field.Name)) throw new BuildFailedException(location + ": 基底クラスのFactoryフィールドを同名で隠蔽できません。");
                 string logicalPath;

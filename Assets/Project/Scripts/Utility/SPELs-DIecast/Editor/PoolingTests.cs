@@ -1,6 +1,9 @@
 using DIecast.Events;
-using DIecast.Scopes;
 using DIecast.Lifetimes;
+using DIecast.Lifetimes.Lifecycle;
+using DIecast.Lifetimes.Pooling;
+using DIecast.Lifetimes.Pooling.Storage;
+using DIecast.Scopes;
 using NUnit.Framework;
 using R3;
 using System;

@@ -1,6 +1,10 @@
 using DIecast.Events;
 using DIecast.Lifetimes;
+using DIecast.Lifetimes.Lifecycle;
+using DIecast.Lifetimes.Pooling;
 using DIecast.Prefabs;
+using DIecast.Prefabs.Catalogs;
+using DIecast.Prefabs.Molds;
 using System;
 using System.Collections.Generic;
 using UnityEngine;

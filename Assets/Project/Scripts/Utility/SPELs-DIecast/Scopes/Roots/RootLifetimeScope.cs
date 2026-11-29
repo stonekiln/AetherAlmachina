@@ -1,4 +1,4 @@
-namespace DIecast.Scopes
+namespace DIecast.Scopes.Roots
 {
     public sealed class RootLifetimeScope : LifetimeObject
     {

@@ -1,9 +1,10 @@
+using DIecast.Lifetimes.Pooling.Storage;
 using DIecast.Scopes;
 using System;
 using UnityEngine;
 using VContainer;
 
-namespace DIecast.Lifetimes
+namespace DIecast.Lifetimes.Pooling
 {
     /// <summary>スポナーに自動付与され、同じ親スコープ・同じファクトリーの個体を保持する。</summary>
     public sealed class LifetimePool : MonoBehaviour, IDisposable

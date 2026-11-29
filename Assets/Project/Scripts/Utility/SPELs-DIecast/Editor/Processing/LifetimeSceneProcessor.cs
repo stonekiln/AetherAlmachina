@@ -2,7 +2,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine.SceneManagement;
 
-namespace DIecast.Editor
+namespace DIecast.Editor.Processing
 {
     public sealed class LifetimeSceneProcessor : IProcessSceneWithReport
     {

@@ -1,9 +1,10 @@
+using DIecast.Lifetimes.Lifecycle.Phases;
 using DIecast.Scopes;
 using R3;
 using System;
 using System.Collections.Generic;
 
-namespace DIecast.Lifetimes
+namespace DIecast.Lifetimes.Lifecycle
 {
     public enum LifecycleState { Created, Starting, Active, Releasing, Released, Destroying, Disposed }
 

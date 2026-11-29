@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace DIecast.Editor
+namespace DIecast.Editor.Processing
 {
     // Import中にPrefabを保存せず、AssetDatabaseの処理が終了してから更新する。
     [InitializeOnLoad]

@@ -1,5 +1,6 @@
-using DIecast.Scopes;
 using DIecast.Lifetimes;
+using DIecast.Lifetimes.Lifecycle;
+using DIecast.Scopes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ using UnityEngine;
 
 #endif
 
-namespace DIecast.Prefabs
+namespace DIecast.Prefabs.Molds
 {
     [Serializable]
     public sealed class FactoryBinding

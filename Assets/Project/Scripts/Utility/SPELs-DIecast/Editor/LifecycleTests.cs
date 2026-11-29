@@ -1,6 +1,8 @@
 using DIecast.Events;
-using DIecast.Scopes;
 using DIecast.Lifetimes;
+using DIecast.Lifetimes.Lifecycle;
+using DIecast.Lifetimes.Lifecycle.Phases;
+using DIecast.Scopes;
 using NUnit.Framework;
 using R3;
 using System;
