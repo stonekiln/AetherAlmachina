@@ -25,7 +25,7 @@
 
 ## SPELs-DIecast の前提
 
-- `Assets/Project/Scripts/Utility/SPELs-DIecast` には、このプロジェクト固有の DI + イベント駆動フレームワークがある。
+- `Packages/com.stonekiln.spels-diecast`（UPM の埋め込みパッケージ。実行時は `Runtime`、Editor 拡張は `Editor`）には、DI + イベント駆動フレームワークがある。
 - SPELs-DIecast は VContainer の DI スコープと R3 のイベントを併用する。
 - 機能単位のイベントは `EventPort<TEvent>` を Singleton 登録し、必要なスクリプトへ DI で注入する。
 - 全てのイベントメッセージは `DIecast.Events.EventObject` を継承する record として定義する。
@@ -103,5 +103,5 @@ foreach (MonoBehaviour component in metadata.Components)
 5.  原則一つのクラスに対して二つ以上のpublicメソッドを実装してはならない。
 6.  但し第5則より第3則を優先し、複数あっても役割が単一である場合はその限りではない。(特にSPELs-DIecast由来のインターフェイスなど初期化や生成に必ず必要なメソッドは第5則に抵触するメソッドとしてカウントしなくて良い)
 7.  DependencyConfig を変更したら、そのイベントや Component がどの Runtime クラスで注入されるかまで確認する。
-8.  `Assets/Project/Scripts/Utility/SPELs-DIecast` 本体は基盤コードなので、ゲーム機能追加のために安易に変更しない。変更する場合は影響範囲を広めに確認する。
+8.  `Packages/com.stonekiln.spels-diecast` 本体は基盤コードなので、ゲーム機能追加のために安易に変更しない。変更する場合は影響範囲を広めに確認する。
 9.  コメント、変数名、フォルダ構成のリファクタリングは、Unity の serialized reference や inspector 表示に影響する可能性を考慮する。

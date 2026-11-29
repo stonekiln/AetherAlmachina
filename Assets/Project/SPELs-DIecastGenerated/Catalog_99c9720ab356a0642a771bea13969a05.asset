@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a657e4a1fec41a8b9c30b22cb648e92, type: 3}
   m_Name: Catalog_99c9720ab356a0642a771bea13969a05
-  m_EditorClassIdentifier: Assembly-CSharp::DIecast.Prefabs.Catalogs.PrefabCatalog
+  m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Catalogs.PrefabCatalog
   entries:
   - path: EntityObject/EnemyMock
     prefab: {fileID: 910040014878765843, guid: 0d01638dcf60e6a4ab79411abde567ce, type: 3}

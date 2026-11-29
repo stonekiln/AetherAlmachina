@@ -2,7 +2,7 @@ using R3;
 
 namespace DIecast.Events
 {
-    static class EventBusExtensions
+    public static class EventBusExtensions
     {
         /// <summary>
         /// イベントを監視し別のイベントを発火するためのイベントオブジェクトを作成する
