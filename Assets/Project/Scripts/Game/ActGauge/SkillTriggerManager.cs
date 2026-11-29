@@ -2,9 +2,9 @@ using AetherAlmachina.ActGauge.Pointer;
 using AetherAlmachina.Entities.Faction;
 using AetherAlmachina.Skill;
 using DConfig.StageLife.Event;
-using DIVFactor.Event;
-using DIVFactor.Injectable;
-using DIVFactor.Lifecycle;
+using DIecast.Events;
+using DIecast.Scopes;
+using DIecast.Lifetimes;
 using R3;
 using UnityEngine;
 

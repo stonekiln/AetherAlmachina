@@ -3,7 +3,7 @@ using AetherAlmachina.Cost;
 using AetherAlmachina.Stage;
 using AetherAlmachina.Stage.UI;
 using DConfig.StageLife.Event;
-using DIVFactor.Lifetime;
+using DIecast.Scopes;
 
 namespace DConfig.StageLife
 {

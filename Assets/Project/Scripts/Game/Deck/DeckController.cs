@@ -1,7 +1,7 @@
 using AetherAlmachina.Skill;
 using DConfig.EntityLife.Event;
-using DIVFactor.Event;
-using DIVFactor.Lifecycle;
+using DIecast.Events;
+using DIecast.Lifetimes;
 using R3;
 using System.Collections.Generic;
 using Tools.Extensions;

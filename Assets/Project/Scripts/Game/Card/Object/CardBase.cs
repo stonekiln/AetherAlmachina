@@ -1,6 +1,6 @@
 using AetherAlmachina.Skill;
-using DIVFactor.Injectable;
-using DIVFactor.Lifecycle;
+using DIecast.Scopes;
+using DIecast.Lifetimes;
 using UnityEngine;
 
 namespace AetherAlmachina.Card.Object

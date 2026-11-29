@@ -1,6 +1,5 @@
-using DIVFactor.Injectable;
-using DIVFactor.Lifecycle;
-using DIVFactor.Lifetime;
+using DIecast.Scopes;
+using DIecast.Lifetimes;
 using UnityEngine;
 
 namespace AetherAlmachina.Stage.UI

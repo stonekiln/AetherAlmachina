@@ -1,6 +1,6 @@
 using DConfig.EntityLife.Event;
-using DIVFactor.Injectable;
-using DIVFactor.Lifecycle;
+using DIecast.Scopes;
+using DIecast.Lifetimes;
 using R3;
 using Tools;
 using UnityEngine;

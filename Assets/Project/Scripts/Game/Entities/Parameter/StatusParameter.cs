@@ -1,6 +1,6 @@
 using AetherAlmachina.Skill.Effect.Modifiers;
 using DConfig.EntityLife.Event;
-using DIVFactor.Lifecycle;
+using DIecast.Lifetimes;
 using R3;
 using System;
 using System.Collections.Generic;

@@ -1,9 +1,8 @@
 using AetherAlmachina.Stage;
 using DConfig.StageLife.Event;
-using DIVFactor.Event;
-using DIVFactor.Extensions;
-using DIVFactor.Injectable;
-using DIVFactor.Lifecycle;
+using DIecast.Events;
+using DIecast.Scopes;
+using DIecast.Lifetimes;
 using R3;
 using System;
 using UnityEngine;

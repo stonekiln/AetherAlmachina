@@ -1,5 +1,5 @@
 using AetherAlmachina.ActGauge.Pointer;
-using DIVFactor.Lifetime;
+using DIecast.Scopes;
 
 namespace DConfig.ActPointerLife
 {

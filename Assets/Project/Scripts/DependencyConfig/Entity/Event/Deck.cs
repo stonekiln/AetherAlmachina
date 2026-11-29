@@ -1,7 +1,6 @@
 using AetherAlmachina.Deck;
 using AetherAlmachina.Skill;
-using DIVFactor.Event;
-using DIVFactor.Extensions;
+using DIecast.Events;
 using System.Collections.Generic;
 using VContainer;
 using VContainer.Unity;

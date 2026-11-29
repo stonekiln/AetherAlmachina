@@ -1,7 +1,7 @@
 using AetherAlmachina.Card;
 using AetherAlmachina.Card.Hand;
 using DConfig.EntityLife.Event;
-using DIVFactor.Injectable;
+using DIecast.Scopes;
 using System.Collections.Generic;
 using UnityEngine;
 

@@ -1,6 +1,6 @@
 using AetherAlmachina.Entities.Faction;
-using DIVFactor.Injectable;
-using DIVFactor.Lifecycle;
+using DIecast.Scopes;
+using DIecast.Lifetimes;
 using R3;
 using TMPro;
 using UnityEngine;
