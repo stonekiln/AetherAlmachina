@@ -24,7 +24,7 @@ VContainer の DI と R3 のイベントの上に、Unity の個体ごとのス�
 ```json
 {
   "dependencies": {
-    "com.stonekiln.spels-diecast": "https://<リポジトリの Git URL>.git#0.1.0"
+    "com.stonekiln.spels-diecast": "https://github.com/stonekiln/SPELs-DIecast.git?path=/Packages/com.stonekiln.spels-diecast#0.1.0"
   },
   "scopedRegistries": [
     {
@@ -40,7 +40,7 @@ VContainer の DI と R3 のイベントの上に、Unity の個体ごとのス�
 }
 ```
 
-Git URL は、公開先が決まったら確定します（現在は非公開で、リポジトリ名とライセンスは未定です）。`#0.1.0` は版のタグです。
+リポジトリは非公開のため、Git の認証が通る環境で解決されます。`?path=` はリポジトリ内のパッケージの場所、`#0.1.0` は版のタグです（タグは、最初の版を確定したときに付けます）。ライセンスは未定です。
 
 R3 と VContainer を別の方法で入れている場合は、`scopedRegistries` は不要です。アセンブリは `DIecast.Runtime`（実行時）と `DIecast.Editor`（Editor 拡張）に分かれ、どちらも `autoReferenced` なので、`Assembly-CSharp` からそのまま使えます。独自の asmdef からは、`DIecast.Runtime` を参照に足してください。
 
@@ -92,5 +92,5 @@ Package Manager の SPELs-DIecast で Samples の **Basic** を Import し、同
 ## 現状と制限
 
 - 版 0.1.0。AetherAlmachina で使っている実装を、そのままパッケージにしたものです。ほかのプロジェクトでの検証は、これからです。
-- テストはパッケージに含めていません。
+- テストはパッケージに含めていません。同じリポジトリの開発用 Unity プロジェクト（`Assets/Tests`）にあります。
 - ライセンスは未定です。

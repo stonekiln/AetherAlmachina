@@ -32,7 +32,7 @@ SPEL は `Scopes`、`Prefabs`、`Events`、`Lifetimes` の頭文字です。末�
 | `DIecast.Editor.Processing` | アセット・シーン・ビルドへの処理 | `MoldAssetPostprocessor`、`LifetimeSceneProcessor`、`EventHubLinkerProcessor` |
 | `DIecast.Editor.Inspectors` | Inspector、ウィンドウ、Project Settings の画面 | `MoldMetadataInspector`、`PrefabCatalogInspector`、`MoldCatalogWindow`、`MoldSettingsProvider` |
 
-Editor のテストは `DIecast.Editor` に置く（パッケージには含めない）。
+Editor のテストは `DIecast.Editor` に置く。パッケージには含めず、SPELs-DIecast 自体のテストは専用リポジトリ（stonekiln/SPELs-DIecast の `Assets/Tests`）にある。このプロジェクトには、ゲームの型に依存するテスト（`PoolingComponentUnityTests`、`ResourceUsageTests`、`GameEventHubTests`）だけが残る。
 
 `LifetimeObject` は DI スコープを作る基底型です。`UsageLifetime` は生成された個体の1回分の使用期間を表し、プールから同じ個体を取り出すたびに区切り直します。
 

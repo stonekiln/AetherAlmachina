@@ -27,6 +27,7 @@
 
 - `Packages/com.stonekiln.spels-diecast`（UPM の埋め込みパッケージ。実行時は `Runtime`、Editor 拡張は `Editor`）には、DI + イベント駆動フレームワークがある。
 - SPELs-DIecast は VContainer の DI スコープと R3 のイベントを併用する。
+- SPELs-DIecast 自体のテストは専用リポジトリ（stonekiln/SPELs-DIecast の `Assets/Tests`）にある。ここ（`Assets/Project/Tests`）には、ゲームの型に依存するテストだけを置く。
 - Mold を置くフォルダは `ProjectSettings/SPELs-DIecast.json` の `prefabRoot` で決まる（このプロジェクトは `Assets/Project/SPELs-DIecastPrefabs`）。生成物のカタログは `Assets/SPELs-DIecast/Generated` に固定で、コミットする。
 - 機能単位のイベントは `EventPort<TEvent>` を Singleton 登録し、必要なスクリプトへ DI で注入する。
 - 全てのイベントメッセージは `DIecast.Events.EventObject` を継承する record として定義する。
