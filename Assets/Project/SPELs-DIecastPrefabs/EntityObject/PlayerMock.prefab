@@ -213,6 +213,7 @@ MonoBehaviour:
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: SkillCard/CardBase
     ownerName: HandVisualizer
+  scopeTypeName: DConfig.PlayerLife.PlayerLifetime, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   editorComponents:
   - name: Player
     interfaces:

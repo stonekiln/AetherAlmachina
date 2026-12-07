@@ -1,6 +1,5 @@
 using AetherAlmachina.Card.Object;
 using AetherAlmachina.Skill;
-using DConfig.CardLife;
 using DIecast.Scopes;
 using DIecast.Prefabs;
 using R3;
@@ -24,7 +23,7 @@ namespace AetherAlmachina.Card.Hand
 
         public void SpawnConfigure(SpawnerBuilder builder)
         {
-            builder.RegisterPooled<CardLifetime>()
+            builder.RegisterPooled()
                     .Inject(out spawner);
         }
 

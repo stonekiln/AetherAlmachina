@@ -13,13 +13,13 @@ public class CardSpawner : MonoBehaviour, ILifetimeSpawner
     Factory<SkillData, CardBase> cardFactory;
 
     public void SpawnConfigure(SpawnerBuilder builder)
-        => builder.RegisterPooled<CardLifetime>().Inject(out cardFactory);
+        => builder.RegisterPooled().Inject(out cardFactory);
 
     public CardBase Create(SkillData skill) => cardFactory.Spawn(skill);
 }
 ```
 
-`ILifetimeSpawner`と`SpawnConfigure`は維持する。通常生成には`Register<TLifetime>()`を使う。Factoryは引数0〜3個に対応し、戻り値の型は最後に指定する。戻り値が不要な場合は`ActionFactory`、`ActionFactory<T1>`〜`ActionFactory<T1,T2,T3>`を使う。引数は従来と同じく型で識別するため、同じ型を2回指定できない。意味を表す別のrecord等で包む。
+`ILifetimeSpawner`と`SpawnConfigure`は維持する。通常生成には`Register()`を使う。生成するスコープの型は、Spawnerではなく、Moldの`MoldMetadata`（Inspectorのプルダウン）が持つ。型が未設定のMoldをFactoryで生成すると、Baker（事前生成）がエラーにする。スコープ型には`[MoldArgument(typeof(T))]`で引数の型を宣言し（`CardLifetime`なら`SkillData`）、`[Mold]`を付けたFactoryの引数（戻り値の型を除く）と集合で一致させる。過不足はBakerがエラーにする。Factoryは引数0〜3個に対応し、戻り値の型は最後に指定する。戻り値が不要な場合は`ActionFactory`、`ActionFactory<T1>`〜`ActionFactory<T1,T2,T3>`を使う。引数は従来と同じく型で識別するため、同じ型を2回指定できない。意味を表す別のrecord等で包む。
 
 すべてのFactoryフィールドに`[Mold("論理パス")]`が必要。継承元のprivateフィールドも対象になる。Player用アセンブリのMonoBehaviourを検証し、属性なし、空・不正なパス、参照先なし、ILifetimeSpawner以外の所有者、static/readonly、未対応のFactory型をエラーにする。Editor用テストの不正入力fixtureはPlayer型の全件検証に含めない。
 
@@ -31,12 +31,12 @@ public class CardSpawner : MonoBehaviour, ILifetimeSpawner
 
 public void SpawnConfigure(SpawnerBuilder builder)
 {
-    builder.Register<EntityLifetime>().Inject(out ally, nameof(ally));
-    builder.Register<EntityLifetime>().Inject(out enemy, nameof(enemy));
+    builder.Register().Inject(out ally, nameof(ally));
+    builder.Register().Inject(out enemy, nameof(enemy));
 }
 ```
 
-同じGameObjectに複数のSpawnerがあっても、所有コンポーネント参照で区別する。Factoryの内部では、対応するMold、Lifetime型、親、生成先、Poolを束縛した処理を保持する。フィールドのリフレクションはEditorでの対応表作成に使用し、実行時のSpawnでは行わない。`out`自体からフィールド名を取得しているわけではない。`[Mold]`の引数はパスだけでよいが、Lifetime型とPoolの選択はSpawnConfigureで確定する。
+同じGameObjectに複数のSpawnerがあっても、所有コンポーネント参照で区別する。Factoryの内部では、対応するMold、Moldが持つLifetime型、親、生成先、Poolを束縛した処理を保持する。フィールドのリフレクションはEditorでの対応表作成に使用し、実行時のSpawnでは行わない。`out`自体からフィールド名を取得しているわけではない。`[Mold]`の引数はパスだけでよい。Lifetime型はMoldMetadataで、Poolの選択（`Register`か`RegisterPooled`）はSpawnConfigureで確定する。
 
 ## フォルダと自動更新
 

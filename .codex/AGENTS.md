@@ -52,7 +52,7 @@
 4. 複数の EventPort をまとめて注入したい場合は、既存の `ActionEventHub`, `ResourceUpdateEventHub`, `DeckDrawEventHub` のような hub record を使う。
 5. MonoBehaviour が依存解決を受ける場合は `IInjectable` を実装し、`Injection(InjectableResolver resolver)` 内で `resolver.Inject(out value)` または `resolver.GetComponent<T>()` を使う。
 6. Hierarchy 上の Component を登録する場合は、`LifetimeObject.Register(ComponentRegister register)` で `register.ComponentInChild<T>()` を使う。表示上の親変更は `IViewUpdatable.UpdateView(ViewContext)` で行い、元Lifetimeの管理が必要なオブジェクトは注入した `LifetimeOwnership.Track()` に登録する。
-7. Prefab を生成してスコープを作る場合は `ILifetimeSpawner.SpawnConfigure(SpawnerBuilder builder)` で `builder.Register<TLifetime>(prefab)` を使う。
+7. Prefab を生成してスコープを作る場合は `ILifetimeSpawner.SpawnConfigure(SpawnerBuilder builder)` で `builder.Register()`（Mold の `MoldMetadata` が持つスコープ型で生成）か `builder.Register(prefab)` を使う。プールするものは `RegisterPooled(max)`。スコープ型は Mold の Inspector で設定し、スコープ型のクラスに `[MoldArgument(typeof(T))]` で引数の型を宣言して Factory の引数と一致させる。シーンに置く Mold（Stage など）は、置いたまま Root の子スコープとして起動する。
 
 ## Lifetime とイベント購読
 

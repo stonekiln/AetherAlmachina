@@ -134,6 +134,7 @@ MonoBehaviour:
   releasables:
   - {fileID: 1144416734278160276}
   bindings: []
+  scopeTypeName: DConfig.ActPointerLife.ActPointerLifetime, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   editorComponents:
   - name: PointerController
     interfaces:

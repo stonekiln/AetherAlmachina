@@ -42,7 +42,7 @@ public void Subscribe(SubscriptionContext context)
 
 R3の演算子やストリームの終了通知が必要な場合は `AsObservable()` を使う。段階の成功は `OnNext`、ストリームの終了は `OnCompleted` で通知する。通知の対象はメインスレッドで同期的に完了する処理。`UpdatedView` は各対象の `UpdateView` が戻った時点を表す。
 
-Playerでは先にEntityがデッキを準備し、その後でHandControllerが初期手札を引く。シーンのStageSpawner.Startは従来どおり。管理外のSetActiveや別スコープとの通知順にはこの保証は及ばない。Editorのプレビューは今回の対象外。
+Playerでは先にEntityがデッキを準備し、その後でHandControllerが初期手札を引く。Stageはシーンに置いたMoldとして、Rootの子スコープで同じ順序に従って開始する。管理外のSetActiveや別スコープとの通知順にはこの保証は及ばない。Editorのプレビューは今回の対象外。
 
 ## 使用期間の購読
 

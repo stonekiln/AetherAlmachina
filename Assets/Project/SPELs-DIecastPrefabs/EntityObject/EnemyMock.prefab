@@ -87,6 +87,7 @@ MonoBehaviour:
   - {fileID: 8558657584637604171}
   releasables: []
   bindings: []
+  scopeTypeName: DConfig.EnemyLife.EnemyLifetime, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   editorComponents:
   - name: Enemy
     interfaces:

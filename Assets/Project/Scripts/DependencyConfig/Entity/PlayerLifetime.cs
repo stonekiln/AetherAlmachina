@@ -1,11 +1,14 @@
 using AetherAlmachina.Card.Hand;
 using AetherAlmachina.Cost;
 using AetherAlmachina.Entities.Faction;
+using AetherAlmachina.Entities.Parameter;
 using DConfig.EntityLife.Event;
+using DIecast.Prefabs;
 using DIecast.Scopes;
 
 namespace DConfig.PlayerLife
 {
+    [MoldArgument(typeof(StatusAsset))]
     public class PlayerLifetime : LifetimeObject
     {
         protected override void Install(ContainerInstaller installer)

@@ -260,6 +260,7 @@ MonoBehaviour:
   - {fileID: 6797551191323241533}
   - {fileID: 7183579637990560344}
   bindings: []
+  scopeTypeName: DConfig.CardLife.CardLifetime, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   editorComponents:
   - name: CardBase
     interfaces:
