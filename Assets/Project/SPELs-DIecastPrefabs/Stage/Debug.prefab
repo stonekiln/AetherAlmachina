@@ -509,7 +509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 4
+  format: 5
   components:
   - {fileID: 3749708330016419633}
   - {fileID: 9192634502352841643}
@@ -579,7 +579,15 @@ MonoBehaviour:
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: Stage/ActPointer/Pointer
     ownerName: FriendlyPointer
-  scopeTypeName: DConfig.StageLife.StageLifetime, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  scopeTypeName: DConfig.StageLife.StageLifetime, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
+  argumentSlots:
+  - typeId: AetherAlmachina.Stage.StageSettingsAsset, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    slot:
+      rid: 1000
+    assigned: 0
+  placedMolds: []
   editorComponents:
   - name: EntitySpawner
     interfaces:
@@ -694,7 +702,11 @@ MonoBehaviour:
   viewInputs: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1000
+      type: {class: 'MoldViewValue`1[[AetherAlmachina.Stage.StageSettingsAsset, Assembly-CSharp]]', ns: DIecast.Prefabs.Molds, asm: DIecast.Runtime}
+      data:
+        value: {fileID: 0}
 --- !u!1 &2345948153315174201
 GameObject:
   m_ObjectHideFlags: 0
