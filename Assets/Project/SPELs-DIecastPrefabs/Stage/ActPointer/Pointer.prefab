@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 2
+  format: 4
   components:
   - {fileID: 1144416734278160276}
   spawners: []
@@ -134,3 +134,38 @@ MonoBehaviour:
   releasables:
   - {fileID: 1144416734278160276}
   bindings: []
+  editorComponents:
+  - name: PointerController
+    interfaces:
+    - name: IReleasable
+      typeId: DIecast.Lifetimes.IReleasable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: ISubscribingViewUpdater
+      typeId: DIecast.Lifetimes.ISubscribingViewUpdater, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IViewUpdatable
+      typeId: DIecast.Lifetimes.IViewUpdatable, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IViewUpdater
+      typeId: DIecast.Lifetimes.IViewUpdater, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  viewInputs: []
+  references:
+    version: 2
+    RefIds: []

@@ -239,7 +239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 2
+  format: 4
   components:
   - {fileID: 1412373257902681772}
   - {fileID: 7537491205533893185}
@@ -260,3 +260,67 @@ MonoBehaviour:
   - {fileID: 6797551191323241533}
   - {fileID: 7183579637990560344}
   bindings: []
+  editorComponents:
+  - name: CardBase
+    interfaces:
+    - name: IReleasable
+      typeId: DIecast.Lifetimes.IReleasable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: Image
+    interfaces: []
+  - name: CardDesign
+    interfaces:
+    - name: IReleasable
+      typeId: DIecast.Lifetimes.IReleasable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+    - name: IViewBindable
+      typeId: DIecast.Lifetimes.IViewBindable, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: Image
+    interfaces: []
+  - name: CardSelector
+    interfaces:
+    - name: IReleasable
+      typeId: DIecast.Lifetimes.IReleasable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  viewInputs:
+  - owner: {fileID: 6797551191323241533}
+    inputs:
+    - name: icon
+      typeId: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      typeName: Sprite
+      slot:
+        rid: 1000
+    error: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: 'MoldViewValue`1[[UnityEngine.Sprite, UnityEngine.CoreModule]]', ns: DIecast.Prefabs.Molds, asm: DIecast.Runtime}
+      data:
+        value: {fileID: 0}

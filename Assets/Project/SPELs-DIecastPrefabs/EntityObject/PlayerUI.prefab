@@ -139,7 +139,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 2
+  format: 4
   components:
   - {fileID: 9096384543040035863}
   - {fileID: 5913854952702306310}
@@ -167,6 +167,78 @@ MonoBehaviour:
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: SkillCard/CardBase
+    ownerName: HandVisualizer
+  editorComponents:
+  - name: UIChildMark
+    interfaces:
+    - name: IViewUpdatable
+      typeId: DIecast.Lifetimes.IViewUpdatable, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IViewUpdater
+      typeId: DIecast.Lifetimes.IViewUpdater, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: HorizontalLayoutGroup
+    interfaces: []
+  - name: HandVisualizer
+    interfaces:
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: ILifetimeSpawner
+      typeId: DIecast.Prefabs.ILifetimeSpawner, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: TextMeshProUGUI
+    interfaces: []
+  - name: CostDisplay
+    interfaces:
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IViewBindable
+      typeId: DIecast.Lifetimes.IViewBindable, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  viewInputs:
+  - owner: {fileID: 6728486814066430438}
+    inputs:
+    - name: mp
+      typeId: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      typeName: Int32
+      slot:
+        rid: 1000
+    error: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1000
+      type: {class: 'MoldViewValue`1[[System.Int32, mscorlib]]', ns: DIecast.Prefabs.Molds, asm: DIecast.Runtime}
+      data:
+        value: 0
 --- !u!1 &8833764736440199889
 GameObject:
   m_ObjectHideFlags: 0
