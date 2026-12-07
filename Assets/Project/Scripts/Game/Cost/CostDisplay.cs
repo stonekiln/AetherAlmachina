@@ -11,7 +11,7 @@ namespace AetherAlmachina.Cost
     /// あるエンティティのコストを表示するためのクラス
     /// </summary>
     [RequireComponent(typeof(TextMeshProUGUI))]
-    public class CostDisplay : MonoBehaviour, ISubscribingViewUpdater
+    public class CostDisplay : MonoBehaviour, ISubscriberComponent, IViewBindable
     {
         TextMeshProUGUI textMeshPro;
         Player owner;
@@ -32,7 +32,9 @@ namespace AetherAlmachina.Cost
             textMeshPro = GetComponent<TextMeshProUGUI>();
         }
 
-        public void UpdateView(ViewContext context) => UpdateDisplay(owner.Status.Resource.Cost);
+        public ViewBinding View => ViewBinding.Of(
+            source: () => owner.Status.Resource.Cost,
+            update: UpdateDisplay);
 
         /// <summary>
         /// 画面に現在のMPを表示する

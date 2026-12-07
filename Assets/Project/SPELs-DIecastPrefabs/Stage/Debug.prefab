@@ -509,7 +509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 2
+  format: 4
   components:
   - {fileID: 3749708330016419633}
   - {fileID: 9192634502352841643}
@@ -554,6 +554,7 @@ MonoBehaviour:
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: EntityObject/PlayerMock
+    ownerName: EntitySpawner
   - owner: {fileID: 3749708330016419633}
     fieldName: enemyFactory
     factoryType: DIecast.Prefabs.Factory`2[[AetherAlmachina.Entities.Parameter.StatusAsset,
@@ -561,6 +562,7 @@ MonoBehaviour:
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: EntityObject/EnemyMock
+    ownerName: EntitySpawner
   - owner: {fileID: 4074130475286660862}
     fieldName: pointerFactory
     factoryType: DIecast.Prefabs.ActionFactory`2[[AetherAlmachina.Skill.ActivatedSkillData,
@@ -568,6 +570,7 @@ MonoBehaviour:
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: Stage/ActPointer/Pointer
+    ownerName: HostilePointer
   - owner: {fileID: 8853175574656691351}
     fieldName: pointerFactory
     factoryType: DIecast.Prefabs.ActionFactory`2[[AetherAlmachina.Skill.ActivatedSkillData,
@@ -575,6 +578,122 @@ MonoBehaviour:
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: Stage/ActPointer/Pointer
+    ownerName: FriendlyPointer
+  editorComponents:
+  - name: EntitySpawner
+    interfaces:
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: ILifetimeSpawner
+      typeId: DIecast.Prefabs.ILifetimeSpawner, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: FriendlyLayout
+    interfaces:
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: HostileLayout
+    interfaces:
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: CostManager
+    interfaces:
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: CanvasScaler
+    interfaces: []
+  - name: GraphicRaycaster
+    interfaces: []
+  - name: PlayerUIRoot
+    interfaces: []
+  - name: SkillTriggerManager
+    interfaces:
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: HostilePointer
+    interfaces:
+    - name: ILifetimeSpawner
+      typeId: DIecast.Prefabs.ILifetimeSpawner, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: FriendlyPointer
+    interfaces:
+    - name: ILifetimeSpawner
+      typeId: DIecast.Prefabs.ILifetimeSpawner, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
+  - name: Image
+    interfaces: []
+  - name: Image
+    interfaces: []
+  - name: Image
+    interfaces: []
+  - name: Image
+    interfaces: []
+  - name: Image
+    interfaces: []
+  viewInputs: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2345948153315174201
 GameObject:
   m_ObjectHideFlags: 0
