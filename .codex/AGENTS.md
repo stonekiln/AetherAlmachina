@@ -25,10 +25,11 @@
 
 ## SPELs-DIecast の前提
 
-- SPELs-DIecast は、専用リポジトリ（stonekiln/SPELs-DIecast、`Packages/com.stonekiln.spels-diecast`）の UPM パッケージで、`Packages/manifest.json` に Git URL とタグ（`#0.3.0`）で入れている。実行時は `Runtime`、Editor 拡張は `Editor`。ここには置かれず、読み取り専用の `Library/PackageCache` に展開される。DI + イベント駆動フレームワークである。
+- SPELs-DIecast は、専用リポジトリ（stonekiln/SPELs-DIecast、`Packages/com.stonekiln.spels-diecast`）の UPM パッケージで、`Packages/manifest.json` に Git URL とタグ（`#0.3.2`）で入れている。実行時は `Runtime`、Editor 拡張は `Editor`。ここには置かれず、読み取り専用の `Library/PackageCache` に展開される。DI + イベント駆動フレームワークである。
 - SPELs-DIecast は VContainer の DI スコープと R3 のイベントを併用する。
 - SPELs-DIecast 自体のテストは専用リポジトリ（stonekiln/SPELs-DIecast の `Assets/Tests`）にある。ここ（`Assets/Project/Tests`）には、ゲームの型に依存するテストだけを置く。
-- Mold を置くフォルダは `ProjectSettings/SPELs-DIecast.json` の `prefabRoot` で決まる（このプロジェクトは `Assets/Project/SPELs-DIecastPrefabs`）。生成物のカタログは `Assets/SPELs-DIecast/Generated` に固定で、コミットする。
+- Mold を置くフォルダは `ProjectSettings/SPELs-DIecast.json` の `prefabRoot` で決まる（このプロジェクトは `Assets/Project/DIecastMolds`）。生成物のカタログは `Assets/SPELs-DIecast/Generated` に固定で、コミットする。
+- `Assets/Project/DIecastMolds` の下には、Mold として扱う Prefab（`MoldMetadata` が付くもの）だけを置く。Mold の Prefab の中に入れ子で入れる Prefab（PlayerUI など）や、スコープを持たない普通の Prefab は `Assets/Project/Prefabs` など Mold のフォルダの外に置く。Mold の中に Mold を入れ子にすると、置いた Mold の検査（SPELs 0.3.1）が止まる。ビルドには、シーンや Mold から参照される Prefab だけが入るので、Resources へ入れる必要はない。
 - 機能単位のイベントは `EventPort<TEvent>` を Singleton 登録し、必要なスクリプトへ DI で注入する。
 - 全てのイベントメッセージは `DIecast.Events.EventObject` を継承する record として定義する。
 - Request/Response 型のイベント連結には `EventExchanger<TReq, TRes>` と `Switch` 拡張を使う。
