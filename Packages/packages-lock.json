@@ -10,7 +10,7 @@
       "hash": "24d04125d68719816e24dfb79c60dd97ca396038"
     },
     "com.stonekiln.spels-diecast": {
-      "version": "https://github.com/stonekiln/SPELs-DIecast.git?path=/Packages/com.stonekiln.spels-diecast#claude/project-thread-q682l1",
+      "version": "https://github.com/stonekiln/SPELs-DIecast.git?path=/Packages/com.stonekiln.spels-diecast#0.3.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -18,7 +18,7 @@
         "jp.hadashikick.vcontainer": "1.18.0",
         "org.nuget.r3": "1.3.1"
       },
-      "hash": "9fe0d3344c3466c6e8b6a2f0e0331d56f14c6589"
+      "hash": "b1202f99b1364f363097e0d433ccf7b751335f33"
     },
     "com.unity.2d.animation": {
       "version": "13.0.4",
