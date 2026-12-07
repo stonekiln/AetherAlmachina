@@ -10,7 +10,7 @@ namespace AetherAlmachina.Card.Object
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
     [RequireComponent(typeof(Image))]
-    public class CardDesign : MonoBehaviour, IViewUpdater, IReleasable
+    public class CardDesign : MonoBehaviour, IInjectable, IViewBindable, IReleasable
     {
         CardBase parent;
         public RectTransform RectTransform { get; set; }
@@ -38,7 +38,9 @@ namespace AetherAlmachina.Card.Object
             }
             RectTransform.anchoredPosition = InitialPosition;
         }
-        public void UpdateView(ViewContext context) => image.sprite = parent.SkillData.Icon;
+        public ViewBinding View => ViewBinding.Of(
+            source: () => parent.SkillData.Icon,
+            update: icon => image.sprite = icon);
 
         public void Release()
         {
