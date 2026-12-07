@@ -40,7 +40,7 @@ public void SpawnConfigure(SpawnerBuilder builder)
 
 ## フォルダと自動更新
 
-管理フォルダは既定で`Assets/SPELs-DIecast/Prefabs`。プロジェクトごとに`ProjectSettings/SPELs-DIecast.json`の`prefabRoot`か、Project Settings の SPELs-DIecast で変えられる。このプロジェクトは`Assets/Project/SPELs-DIecastPrefabs`を指定していて、例のパスは`Assets/Project/SPELs-DIecastPrefabs/SkillCard/CardBase.prefab`に対応する。指定は`Assets`の下のフォルダに限り、生成物のフォルダの中には置けない。先頭`./`、拡張子、空要素、`.`、`..`は禁止。`Path.Combine`等のバックスラッシュは`/`に正規化する。キーは大小文字を区別するが、移植時の衝突を防ぐため大小文字だけ違うPrefabは登録できない。
+管理フォルダは既定で`Assets/DIecastMolds`。プロジェクトごとに`ProjectSettings/SPELs-DIecast.json`の`prefabRoot`か、Project Settings の SPELs-DIecast で変えられる。このプロジェクトは`Assets/Project/DIecastMolds`を指定していて、例のパスは`Assets/Project/DIecastMolds/SkillCard/CardBase.prefab`に対応する。指定は`Assets`の下のフォルダに限り、生成物のフォルダの中には置けない。先頭`./`、拡張子、空要素、`.`、`..`は禁止。`Path.Combine`等のバックスラッシュは`/`に正規化する。キーは大小文字を区別するが、移植時の衝突を防ぐため大小文字だけ違うPrefabは登録できない。
 
 管理フォルダ内のPrefab追加・変更、スクリプト再コンパイル後に、ルートへ`MoldMetadata`を追加・更新する。非アクティブな子も含めて取得し、Spawner、Injection、UpdateView、Subscribe、Releaseの参照配列とFactory対応表を保存する。完了フックは使用時に登録するので保存しない。旧形式のPrefabとシーンはEditorの既存の再生成処理で形式2へ更新する。配列はprivateのシリアライズフィールド。Inspectorには読み取り専用の一覧を表示する。`SPELs-DIecast/Mold catalog`で全Prefab、実行用カタログ、各Moldの参照元を確認できる。
 
