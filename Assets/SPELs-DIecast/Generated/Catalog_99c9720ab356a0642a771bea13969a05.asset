@@ -21,24 +21,19 @@ MonoBehaviour:
     prefab: {fileID: 8819144919633190877, guid: 07f43ab77acd63b4cac99698def44ffc, type: 3}
   - path: Stage/ActPointer/Pointer
     prefab: {fileID: 3259172025107447005, guid: 576067cb678a8ec4cbe723cb68a78b4d, type: 3}
-  - path: Stage/Debug
-    prefab: {fileID: 5711032036691750821, guid: 872dcd92d744d5c41b2be3ad222aa07d, type: 3}
   dependencies:
   - source: 'Scene: Assets/Project/Scenes/Debug.unity'
-    member: 'StageSpawner: StageSpawner.spawner'
-    target: Stage/Debug
+    member: 'Stage/Dynamic: EntitySpawner.playerFactory'
+    target: EntityObject/PlayerMock
+  - source: 'Scene: Assets/Project/Scenes/Debug.unity'
+    member: 'Stage/Dynamic: EntitySpawner.enemyFactory'
+    target: EntityObject/EnemyMock
+  - source: 'Scene: Assets/Project/Scenes/Debug.unity'
+    member: 'Stage/Environment/UI/ActGauge (Old)/HostileGauge: HostilePointer.pointerFactory'
+    target: Stage/ActPointer/Pointer
+  - source: 'Scene: Assets/Project/Scenes/Debug.unity'
+    member: 'Stage/Environment/UI/ActGauge (Old)/FriendlyGauge: FriendlyPointer.pointerFactory'
+    target: Stage/ActPointer/Pointer
   - source: EntityObject/PlayerMock
     member: 'PlayerMock/EnvironmentCanvas/PlayerUI/Hand: HandVisualizer.spawner'
     target: SkillCard/CardBase
-  - source: Stage/Debug
-    member: 'Debug/Dynamic: EntitySpawner.playerFactory'
-    target: EntityObject/PlayerMock
-  - source: Stage/Debug
-    member: 'Debug/Dynamic: EntitySpawner.enemyFactory'
-    target: EntityObject/EnemyMock
-  - source: Stage/Debug
-    member: 'Debug/Environment/UI/ActGauge (Old)/HostileGauge: HostilePointer.pointerFactory'
-    target: Stage/ActPointer/Pointer
-  - source: Stage/Debug
-    member: 'Debug/Environment/UI/ActGauge (Old)/FriendlyGauge: FriendlyPointer.pointerFactory'
-    target: Stage/ActPointer/Pointer

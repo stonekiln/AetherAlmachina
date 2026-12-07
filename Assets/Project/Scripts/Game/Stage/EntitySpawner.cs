@@ -1,9 +1,7 @@
 using AetherAlmachina.Entities;
 using AetherAlmachina.Entities.Faction;
 using AetherAlmachina.Entities.Parameter;
-using DConfig.EnemyLife;
 using DConfig.EntityLife.Event;
-using DConfig.PlayerLife;
 using DConfig.StageLife.Event;
 using DIecast.Events;
 using DIecast.Scopes;
@@ -52,9 +50,9 @@ namespace AetherAlmachina.Stage
 
         public void SpawnConfigure(SpawnerBuilder builder)
         {
-            builder.Register<PlayerLifetime>()
+            builder.Register()
                     .Inject(out playerFactory);
-            builder.Register<EnemyLifetime>()
+            builder.Register()
                     .Inject(out enemyFactory);
         }
         public void Subscribe(SubscriptionContext context)

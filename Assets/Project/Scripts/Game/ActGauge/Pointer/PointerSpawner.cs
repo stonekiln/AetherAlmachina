@@ -1,5 +1,4 @@
 using AetherAlmachina.Skill;
-using DConfig.ActPointerLife;
 using DIecast.Scopes;
 using DIecast.Prefabs;
 using UnityEngine;
@@ -26,7 +25,7 @@ namespace AetherAlmachina.ActGauge.Pointer
 
         public void SpawnConfigure(SpawnerBuilder builder)
         {
-            builder.RegisterPooled<ActPointerLifetime>()
+            builder.RegisterPooled()
                     .Inject(out pointerFactory);
         }
         public void Injection(InjectableResolver resolver)

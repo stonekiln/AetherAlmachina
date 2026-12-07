@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 4
+  format: 5
   components:
   - {fileID: 8558657584637604171}
   - {fileID: 3178666361502938917}
@@ -87,6 +87,15 @@ MonoBehaviour:
   - {fileID: 8558657584637604171}
   releasables: []
   bindings: []
+  scopeTypeName: DConfig.EnemyLife.EnemyLifetime, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
+  argumentSlots:
+  - typeId: AetherAlmachina.Entities.Parameter.StatusAsset, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    slot:
+      rid: 1000
+    assigned: 0
+  placedMolds: []
   editorComponents:
   - name: Enemy
     interfaces:
@@ -141,7 +150,11 @@ MonoBehaviour:
   viewInputs: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 1000
+      type: {class: 'MoldViewValue`1[[AetherAlmachina.Entities.Parameter.StatusAsset, Assembly-CSharp]]', ns: DIecast.Prefabs.Molds, asm: DIecast.Runtime}
+      data:
+        value: {fileID: 0}
 --- !u!1001 &2375263838718510946
 PrefabInstance:
   m_ObjectHideFlags: 0

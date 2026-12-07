@@ -9,7 +9,7 @@ Unity 6000.3のUnityEngine.Pool.ObjectPool<T>を使用する。カードとActPo
 Factory<SkillData, CardBase> cardFactory;
 
 // ILifetimeSpawner.SpawnConfigure内
-builder.RegisterPooled<CardLifetime>(maxRetained: 64).Inject(out cardFactory);
+builder.RegisterPooled(maxRetained: 64).Inject(out cardFactory);
 
 // 使用時
 CardBase card = cardFactory.Spawn(skillData);

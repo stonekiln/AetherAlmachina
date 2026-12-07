@@ -161,7 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 4
+  format: 5
   components:
   - {fileID: 7272149551582756867}
   - {fileID: 3178666361502938917}
@@ -213,6 +213,15 @@ MonoBehaviour:
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: SkillCard/CardBase
     ownerName: HandVisualizer
+  scopeTypeName: DConfig.PlayerLife.PlayerLifetime, Assembly-CSharp, Version=0.0.0.0,
+    Culture=neutral, PublicKeyToken=null
+  argumentSlots:
+  - typeId: AetherAlmachina.Entities.Parameter.StatusAsset, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    slot:
+      rid: 1001
+    assigned: 0
+  placedMolds: []
   editorComponents:
   - name: Player
     interfaces:
@@ -338,6 +347,10 @@ MonoBehaviour:
       type: {class: 'MoldViewValue`1[[System.Int32, mscorlib]]', ns: DIecast.Prefabs.Molds, asm: DIecast.Runtime}
       data:
         value: 0
+    - rid: 1001
+      type: {class: 'MoldViewValue`1[[AetherAlmachina.Entities.Parameter.StatusAsset, Assembly-CSharp]]', ns: DIecast.Prefabs.Molds, asm: DIecast.Runtime}
+      data:
+        value: {fileID: 0}
 --- !u!1001 &2375263838718510946
 PrefabInstance:
   m_ObjectHideFlags: 0
