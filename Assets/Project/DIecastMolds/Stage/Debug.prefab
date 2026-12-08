@@ -617,33 +617,37 @@ MonoBehaviour:
   bindings:
   - owner: {fileID: 3749708330016419633}
     fieldName: playerFactory
-    factoryType: DIecast.Prefabs.Factory`2[[AetherAlmachina.Entities.Parameter.StatusAsset,
+    factoryType: DIecast.Prefabs.Factory`1[[System.Func`2[[AetherAlmachina.Entities.Parameter.StatusAsset,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.Entities.Faction.Player,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib,
+      Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: EntityObject/PlayerMock
     ownerName: EntitySpawner
   - owner: {fileID: 3749708330016419633}
     fieldName: enemyFactory
-    factoryType: DIecast.Prefabs.Factory`2[[AetherAlmachina.Entities.Parameter.StatusAsset,
+    factoryType: DIecast.Prefabs.Factory`1[[System.Func`2[[AetherAlmachina.Entities.Parameter.StatusAsset,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.Entities.Faction.Enemy,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib,
+      Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: EntityObject/EnemyMock
     ownerName: EntitySpawner
   - owner: {fileID: 4074130475286660862}
     fieldName: pointerFactory
-    factoryType: DIecast.Prefabs.ActionFactory`2[[AetherAlmachina.Skill.ActivatedSkillData,
+    factoryType: DIecast.Prefabs.PooledFactory`1[[System.Action`2[[AetherAlmachina.Skill.ActivatedSkillData,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.ActGauge.Pointer.PointerSpawnerData,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib,
+      Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: Stage/ActPointer/Pointer
     ownerName: HostilePointer
   - owner: {fileID: 8853175574656691351}
     fieldName: pointerFactory
-    factoryType: DIecast.Prefabs.ActionFactory`2[[AetherAlmachina.Skill.ActivatedSkillData,
+    factoryType: DIecast.Prefabs.PooledFactory`1[[System.Action`2[[AetherAlmachina.Skill.ActivatedSkillData,
       Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.ActGauge.Pointer.PointerSpawnerData,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib,
+      Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: Stage/ActPointer/Pointer
     ownerName: FriendlyPointer
