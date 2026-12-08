@@ -89,17 +89,20 @@ namespace AetherAlmachina.Card.Hand
         /// </summary>
         public void Invoke()
         {
-            int costSum = (int)MathF.Ceiling(selectedIndex.Aggregate(0, (previous, current) => previous + Hand[current].SkillData.Cost) / (float)selectedIndex.Count());
+            int selectedCount = selectedIndex.Count;
+            if (selectedCount == 0) return;
+
+            int costSum = (int)MathF.Ceiling(selectedIndex.Aggregate(0, (previous, current) => previous + Hand[current].SkillData.Cost) / (float)selectedCount);
             if (costSum <= owner.Status.Resource.Cost)
             {
                 owner.Interaction.ResourceUpdate.Cost.Request.OnNext(new(-costSum));
-                float handPower = HandPowerTable.Get(Type, selectedIndex.Count());
+                float handPower = HandPowerTable.Get(Type, selectedCount);
                 foreach (SkillData skill in selectedIndex.Select(index => Hand[index].SkillData))
                 {
                     SkillActivate.OnNext(new(new(skill, handPower)));
                 }
                 Hand = RemoveHand();
-                Draw(selectedIndex.Count());
+                Draw(selectedCount);
                 selectedIndex = new();
             }
             else

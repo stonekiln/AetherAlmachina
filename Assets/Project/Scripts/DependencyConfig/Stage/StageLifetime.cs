@@ -3,6 +3,7 @@ using AetherAlmachina.Cost;
 using AetherAlmachina.Stage;
 using AetherAlmachina.Stage.UI;
 using DConfig.StageLife.Event;
+using DIecast.Events;
 using DIecast.Prefabs;
 using DIecast.Scopes;
 
@@ -17,6 +18,8 @@ namespace DConfig.StageLife
             installer.Install<CostEventInstaller>();
             installer.Install<ActGaugeInstaller>();
             installer.Install<LayoutEventInstaller>();
+            // 入力の貸出は Stage の寿命に合わせる。Entity などの子スコープは、この貸出を注入して購読する。
+            installer.Install<InputSystemInstaller>();
         }
 
         protected override void Register(ComponentRegister register)
@@ -28,6 +31,7 @@ namespace DConfig.StageLife
             register.ComponentInChild<FriendlyLayout>();
             register.ComponentInChild<HostileLayout>();
             register.ComponentInChild<PlayerUIRoot>();
+            register.ComponentInChild<InputSystemHost>();
         }
     }
 }

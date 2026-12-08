@@ -116,6 +116,69 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e490cf9e8c2cc4647b7a7ec9d84b204e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AetherAlmachina.ActGauge.Pointer.EnemyPointer
+--- !u!1 &654132582414919168
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8471128431760436084}
+  - component: {fileID: 3161366209275442956}
+  - component: {fileID: 6537915964581774982}
+  m_Layer: 0
+  m_Name: Input
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8471128431760436084
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654132582414919168}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2777843008944352279}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3161366209275442956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654132582414919168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e89ab070f4944074b7759926d10930cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DIecast.Runtime.InputSystem::DIecast.Events.InputSystemHost
+  actions: {fileID: -944628639613478452, guid: 7c7a22ff4a074b5c8a48574b6188130d, type: 3}
+  priority: {fileID: 0}
+--- !u!114 &6537915964581774982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654132582414919168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c951440a892d4b189a738492c6c75c1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DIecast.Runtime.InputSystem::DIecast.Events.InputMapRequester
+  actionReference: {fileID: -944628639613478452, guid: 7c7a22ff4a074b5c8a48574b6188130d, type: 3}
+  maps:
+  - Gameplay
+  exclusive: 0
 --- !u!1 &1005642024649185844
 GameObject:
   m_ObjectHideFlags: 0
@@ -495,6 +558,7 @@ Transform:
   - {fileID: 1085843547834029650}
   - {fileID: 8289820643083087460}
   - {fileID: 5077942325199251396}
+  - {fileID: 8471128431760436084}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5711032036691750821
@@ -526,6 +590,8 @@ MonoBehaviour:
   - {fileID: 8713671823580393063}
   - {fileID: 5784259630177666742}
   - {fileID: 2405411580546517934}
+  - {fileID: 3161366209275442956}
+  - {fileID: 6537915964581774982}
   spawners:
   - {fileID: 3749708330016419633}
   - {fileID: 4074130475286660862}
@@ -538,6 +604,7 @@ MonoBehaviour:
   - {fileID: 3995783008483924784}
   - {fileID: 4074130475286660862}
   - {fileID: 8853175574656691351}
+  - {fileID: 6537915964581774982}
   views: []
   subscribers:
   - {fileID: 3749708330016419633}
@@ -545,6 +612,7 @@ MonoBehaviour:
   - {fileID: 3850442123538550081}
   - {fileID: 120734780504096521}
   - {fileID: 3995783008483924784}
+  - {fileID: 6537915964581774982}
   releasables: []
   bindings:
   - owner: {fileID: 3749708330016419633}
@@ -699,6 +767,22 @@ MonoBehaviour:
     interfaces: []
   - name: Image
     interfaces: []
+  - name: InputSystemHost
+    interfaces: []
+  - name: InputMapRequester
+    interfaces:
+    - name: ISubscriberComponent
+      typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IUsageSubscriber
+      typeId: DIecast.Lifetimes.IUsageSubscriber, DIecast.Runtime, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      details: []
+    - name: IInjectable
+      typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      details: []
   viewInputs: []
   references:
     version: 2
