@@ -160,7 +160,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02eae37824284c0c990d099e8fb50439, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AetherAlmachina.Card.Hand.PlayerCardInput
 --- !u!114 &906446410716902196
 MonoBehaviour:
@@ -239,7 +239,7 @@ MonoBehaviour:
     assigned: 0
   placedMolds: []
   editorComponents:
-  - name: PlayerCardInput
+  - name: Player
     interfaces:
     - name: ISubscriberComponent
       typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,
@@ -253,7 +253,7 @@ MonoBehaviour:
       typeId: DIecast.Scopes.IInjectable, DIecast.Runtime, Version=0.0.0.0, Culture=neutral,
         PublicKeyToken=null
       details: []
-  - name: Player
+  - name: PlayerCardInput
     interfaces:
     - name: ISubscriberComponent
       typeId: DIecast.Lifetimes.ISubscriberComponent, DIecast.Runtime, Version=0.0.0.0,

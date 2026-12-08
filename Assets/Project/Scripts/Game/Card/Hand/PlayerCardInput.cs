@@ -6,11 +6,13 @@ using UnityEngine;
 
 namespace AetherAlmachina.Card.Hand
 {
-    /// <summary>プレイヤーの使用期間中だけ、決定入力をその手札の実行イベントに変換する。</summary>
+    /// <summary>
+    /// プレイヤーの使用期間中だけ、決定入力をその手札の実行イベントに変換する。
+    /// Map の有効化はここでは扱わない。いつ入力を受けるかは Stage の寿命で決まる。
+    /// </summary>
     public sealed class PlayerCardInput : MonoBehaviour, ISubscriberComponent
     {
-        const string GameplayMap = "Gameplay";
-        const string ConfirmAction = GameplayMap + "/Confirm";
+        const string ConfirmAction = "Gameplay/Confirm";
         InputMapLeases leases;
         EventPort<CardInvokeEvent> cardInvoke;
 
@@ -26,8 +28,6 @@ namespace AetherAlmachina.Card.Hand
             {
                 if (phase == InputPhase.Performed) cardInvoke.OnNext(new());
             }).AddTo(context.Lifetime);
-
-            context.Subscribed.Subscribe(() => leases.Acquire(GameplayMap).AddTo(context.Lifetime));
         }
     }
 }
