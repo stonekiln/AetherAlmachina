@@ -20,12 +20,12 @@ namespace AetherAlmachina.ActGauge.Pointer
     {
         RectTransform rect;
         [Mold("Stage/ActPointer/Pointer")]
-        ActionFactory<ActivatedSkillData, PointerSpawnerData> pointerFactory;
+        PooledFactory<System.Action<ActivatedSkillData, PointerSpawnerData>> pointerFactory;
         protected abstract Color PointerColor { get; }
 
         public void SpawnConfigure(SpawnerBuilder builder)
         {
-            builder.RegisterPooled()
+            builder.Register()
                     .Inject(out pointerFactory);
         }
         public void Injection(InjectableResolver resolver)

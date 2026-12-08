@@ -8,7 +8,7 @@ SPEL は `Scopes`、`Prefabs`、`Events`、`Lifetimes` の頭文字です。末�
 
 - 型名を書く型: 基底クラス、実装するインターフェイス、属性、コールバックの引数、注入・購読・発行する型、拡張メソッドを定義する型（`using` が無いと呼べない）、`Factory` のようにフィールドの型として書く型。
 - 型を足すときは、利用者が名前を書くかで置き場所を決める。浅い名前空間は増やさない。
-- `Factory`・`ActionFactory` は保存済みの Prefab・カタログに、アセンブリ名（`DIecast.Runtime`）を含む完全名（`DIecast.Prefabs.Factory`2[...], DIecast.Runtime`）が残るため、名前空間もアセンブリも動かさない。`MoldMetadata`・`PrefabCatalog`・`MoldSceneBootstrap` は Script の GUID で参照されるので、名前空間を変えても保存データは壊れない（`m_EditorClassIdentifier` は表示用）。
+- `Factory<TDelegate>`・`PooledFactory<TDelegate>` は保存済みの Prefab・カタログに、アセンブリ名（`DIecast.Runtime`）を含む完全名（`DIecast.Prefabs.Factory`1[[System.Func`2[...]]], DIecast.Runtime`）が残るため、名前空間もアセンブリも動かさない。0.5.0 で型名が変わったので、事前生成（Rebuild open scenes、Play 直前・ビルド直前にも自動）のやり直しが必要。`MoldMetadata`・`PrefabCatalog`・`MoldSceneBootstrap` は Script の GUID で参照されるので、名前空間を変えても保存データは壊れない（`m_EditorClassIdentifier` は表示用）。
 
 ## 名前空間の一覧
 
@@ -16,7 +16,7 @@ SPEL は `Scopes`、`Prefabs`、`Events`、`Lifetimes` の頭文字です。末�
 |---|---|---|
 | `DIecast.Scopes` | 個体ごとの DI スコープの構築、依存の注入、所有関係 | `LifetimeObject`、`IInjectable`、`InjectableResolver`、`ContainerInstaller`、`ComponentRegister`、`LifetimeOwnership` |
 | `DIecast.Scopes.Roots` | シーンの根になるスコープ（Bootstrap が作る） | `RootLifetimeScope` |
-| `DIecast.Prefabs` | Factory による生成、Mold の指定 | `MoldAttribute`、`Factory`、`ActionFactory`、`IMoldFactory`、`ILifetimeSpawner`、`SpawnerBuilder`、`MoldObjects` |
+| `DIecast.Prefabs` | Factory による生成、Mold の指定 | `MoldAttribute`、`Factory<TDelegate>`、`PooledFactory<TDelegate>`、`IMoldFactory`、`ILifetimeSpawner`、`SpawnerBuilder`、`MoldObjects` |
 | `DIecast.Prefabs.Molds` | Prefab に焼き付ける生成情報とシーンの起動処理 | `MoldMetadata`、`FactoryBinding`、`MoldSceneBootstrap` |
 | `DIecast.Prefabs.Catalogs` | シーンから到達できる Mold の一覧と、そのパス | `PrefabCatalog`、`MoldPath` |
 | `DIecast.Prefabs.Catalogs.Entries` | カタログの 1 行分のデータ | `MoldEntry`、`MoldDependency` |

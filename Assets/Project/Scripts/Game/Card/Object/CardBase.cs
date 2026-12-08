@@ -59,7 +59,7 @@ namespace AetherAlmachina.Card.Object
         }
         public ICardData RemoveCard()
         {
-            lifecycle.Release.OnNext(new());
+            lifecycle.End.OnNext(new());
             return this;
         }
 
