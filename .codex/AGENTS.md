@@ -25,7 +25,7 @@
 
 ## SPELs-DIecast の前提
 
-- SPELs-DIecast は、専用リポジトリ（stonekiln/SPELs-DIecast、`Packages/com.stonekiln.spels-diecast`）の UPM パッケージで、`Packages/manifest.json` に Git URL とタグ（`#0.4.0`）で入れている。実行時は `Runtime`、Editor 拡張は `Editor`。ここには置かれず、読み取り専用の `Library/PackageCache` に展開される。DI + イベント駆動フレームワークである。
+- SPELs-DIecast は、専用リポジトリ（stonekiln/SPELs-DIecast、`Packages/com.stonekiln.spels-diecast`）の UPM パッケージで、`Packages/manifest.json` に Git URL とタグ（`#0.5.0`）で入れている。実行時は `Runtime`、Editor 拡張は `Editor`。ここには置かれず、読み取り専用の `Library/PackageCache` に展開される。DI + イベント駆動フレームワークである。
 - SPELs-DIecast は VContainer の DI スコープと R3 のイベントを併用する。
 - SPELs-DIecast 自体のテストは専用リポジトリ（stonekiln/SPELs-DIecast の `Assets/Tests`）にある。ここ（`Assets/Project/Tests`）には、ゲームの型に依存するテストだけを置く。
 - Mold を置くフォルダは `ProjectSettings/SPELs-DIecast.json` の `prefabRoot` で決まる（このプロジェクトは `Assets/Project/DIecastMolds`）。生成物のカタログは `Assets/SPELs-DIecast/Generated` に固定で、コミットする。
