@@ -80,7 +80,7 @@ namespace AetherAlmachina.ActGauge.Pointer
             {
                 if (!owner) throw new System.InvalidOperationException("スキルの使用者は破棄されています。");
                 LifecycleEventHub currentEvents = lifecycle;
-                owner.destroyCancellationToken.Register(() => currentEvents.Release.OnNext(new())).AddTo(context.Lifetime);
+                owner.destroyCancellationToken.Register(() => currentEvents.End.OnNext(new())).AddTo(context.Lifetime);
             }
             context.Subscribed.Subscribe(Activate);
         }
@@ -120,7 +120,7 @@ namespace AetherAlmachina.ActGauge.Pointer
             DoSkillEffectsImmediately(currentSkill, currentUsage);
             if (currentUsage.IsDisposed) return;
             currentSkill.User.Interaction.SkillEnd.OnNext(new());
-            currentEvents.Release.OnNext(new());
+            currentEvents.End.OnNext(new());
         }
 
         //TODO:アニメーション連動を実装したら削除すること

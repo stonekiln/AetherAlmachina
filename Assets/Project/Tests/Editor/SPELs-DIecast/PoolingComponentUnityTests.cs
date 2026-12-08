@@ -119,14 +119,14 @@ namespace DIecast.Editor
                 Tween oldTween = Get<Tween>(controller, "tween");
                 LifecycleEventHub oldEvents = Get<LifecycleEventHub>(controller, "lifecycle");
                 Assert.That(renderer.sortingOrder, Is.EqualTo(-1));
-                oldEvents.Release.OnNext(new());
+                oldEvents.End.OnNext(new());
                 Assert.That(oldTween.IsActive(), Is.False);
                 Assert.That(Get<ActivatedSkillData>(controller, "skillData"), Is.Null);
                 arguments.Replace(LifetimeArguments.Create(second, new PointerSpawnerData(parent, Color.blue)));
                 runner.Run(new InjectableResolver(container));
                 Assert.That(renderer.sortingOrder, Is.EqualTo(7));
                 Assert.That(renderer.color, Is.EqualTo(Color.blue));
-                oldEvents.Release.OnNext(new());
+                oldEvents.End.OnNext(new());
                 Assert.That(runner.State, Is.EqualTo(LifecycleState.Active));
                 Get<Tween>(controller, "tween").Complete();
                 Assert.That(runner.State, Is.EqualTo(LifecycleState.Released));

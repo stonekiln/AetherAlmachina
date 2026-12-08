@@ -1,6 +1,6 @@
 # SPELs-DIecastの使用期間
 
-個体の構築と一回の使用を分ける。RegisterPooledで生成した個体はGameObjectと固定DIコンテナを保持し、ファクトリー引数と使用期間を差し替えて再使用する。通常のRegisterは毎回生成する。廃止したArgument属性や抽象MonoBehaviourへの変更は導入しない。プーリングの詳細はPooling.mdを参照する。
+個体の構築と一回の使用を分ける。`PooledFactory`で生成した個体はGameObjectと固定DIコンテナを保持し、ファクトリー引数と使用期間を差し替えて再使用する。`Factory`は毎回生成する。廃止したArgument属性や抽象MonoBehaviourへの変更は導入しない。プーリングの詳細はPooling.mdを参照する。
 
 ## 使用開始
 
@@ -61,7 +61,7 @@ UsageLifetime.Disposeは登録済みのIDisposableをすべて終了し、Token�
 
 RootLifetimeScopeと各LifetimeObjectは、Installより前に自身専用のLifecycleEventHubを登録する。子スコープの要求が親や兄弟へ混ざらない。管理用の購読は使用期間の購読と分け、個体の最終破棄まで保持する。
 
-ReleaseRequest、DestroyRequest、SpawnRequestは、処理を依頼するメッセージとしてRequestEventを継承する。RequestEventはEventObjectを継承しているため、EventPortとEventHubの登録方式は変わらない。
+EndRequest、DestroyRequest、SpawnRequestは、処理を依頼するメッセージとしてRequestEventを継承する。RequestEventはEventObjectを継承しているため、EventPortとEventHubの登録方式は変わらない。
 
 ```csharp
 public void Injection(InjectableResolver resolver)
@@ -70,7 +70,7 @@ public void Injection(InjectableResolver resolver)
 }
 
 // 使用を終える。プール対象は返却し、それ以外は最終破棄する。
-lifecycle.Release.OnNext(new ReleaseRequest());
+lifecycle.End.OnNext(new EndRequest());
 
 // 明示的な最終破棄要求。
 lifecycle.Destroy.OnNext(new DestroyRequest());
@@ -80,13 +80,13 @@ CardBase createdCard = null;
 lifecycle.Spawn.OnNext(new SpawnRequest(() => createdCard = cardFactory.Spawn(skillData)));
 ```
 
-Spawn要求はスコープ内の全購読が揃った時点（Subscribed通知の開始）から、使用終了が要求されるまで受け付ける。FactoryのSpawnを直接呼ぶ方法も使用できる。ReleaseRequestは引数を持たない。Injectionで渡すLifecycleEventHubは使用期間ごとに新しくし、終了した期間のHubは完了状態にする。古いHubへの要求は次の使用へ届かない。Container.Resolveで直接得るHubは物理個体の管理用なので、遅延処理にはその使用時点で注入されたHubかUsageLifetimeを保持する。
+Spawn要求はスコープ内の全購読が揃った時点（Subscribed通知の開始）から、使用終了が要求されるまで受け付ける。FactoryのSpawnを直接呼ぶ方法も使用できる。EndRequestは引数を持たない。Injectionで渡すLifecycleEventHubは使用期間ごとに新しくし、終了した期間のHubは完了状態にする。古いHubへの要求は次の使用へ届かない。Container.Resolveで直接得るHubは物理個体の管理用なので、遅延処理にはその使用時点で注入されたHubかUsageLifetimeを保持する。
 
-終了要求は開始フェーズ内で同期的に届いても再入せず、残りの開始処理を止めて終了へ進む。Release/Destroy要求の重複で後始末や破棄を重ねて実行しない。
+終了要求は開始フェーズ内で同期的に届いても再入せず、残りの開始処理を止めて終了へ進む。End/Destroy要求の重複で後始末や破棄を重ねて実行しない。
 
 ## 終了と最終破棄
 
-所有する子スコープの使用終了 → 使用期間の購読解除 → Release（対象一覧の逆順）→ 非表示 → 引数のdefault化の順で処理する。プール対象ではInjectionを再実行して引数フィールドもdefaultへ更新してから返却する。返却時の再注入ではInjectedを通知しない。次の使用で引数を差し替え、Injectionから表示の有効化までを実行する。Destroy要求・非プール個体・保管上限超過・初期化や後始末の失敗は最終破棄へ進める。
+所有する子スコープの使用終了 → 使用期間の購読解除 → Release（対象一覧の逆順）→ 非表示 → 引数のdefault化の順で処理する。プール対象ではInjectionを再実行して引数フィールドもdefaultへ更新してから返却する。返却時の再注入ではInjectedを通知しない。次の使用で引数を差し替え、Injectionから表示の有効化までを実行する。Destroy要求・`Factory`で生成した個体・保管上限超過・初期化や後始末の失敗は最終破棄へ進める。親がプール対象のときの子の扱いは、Pooling.mdを参照する。
 
 OnDestroyでは未実行の終了処理を依存先のコンテナが生きている間に済ませ、その後VContainerへ破棄を委譲する。親より先に子のReleaseとコンテナ破棄を行う。正常終了後のOnDestroyではReleaseを再実行しない。
 

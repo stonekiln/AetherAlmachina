@@ -25,7 +25,7 @@
 
 ## SPELs-DIecast の前提
 
-- SPELs-DIecast は、専用リポジトリ（stonekiln/SPELs-DIecast、`Packages/com.stonekiln.spels-diecast`）の UPM パッケージで、`Packages/manifest.json` に Git URL とタグ（`#0.4.0`）で入れている。実行時は `Runtime`、Editor 拡張は `Editor`。ここには置かれず、読み取り専用の `Library/PackageCache` に展開される。DI + イベント駆動フレームワークである。
+- SPELs-DIecast は、専用リポジトリ（stonekiln/SPELs-DIecast、`Packages/com.stonekiln.spels-diecast`）の UPM パッケージで、`Packages/manifest.json` に Git URL とタグ（`#0.5.0`）で入れている。実行時は `Runtime`、Editor 拡張は `Editor`。ここには置かれず、読み取り専用の `Library/PackageCache` に展開される。DI + イベント駆動フレームワークである。
 - SPELs-DIecast は VContainer の DI スコープと R3 のイベントを併用する。
 - SPELs-DIecast 自体のテストは専用リポジトリ（stonekiln/SPELs-DIecast の `Assets/Tests`）にある。ここ（`Assets/Project/Tests`）には、ゲームの型に依存するテストだけを置く。
 - Mold を置くフォルダは `ProjectSettings/SPELs-DIecast.json` の `prefabRoot` で決まる（このプロジェクトは `Assets/Project/DIecastMolds`）。生成物のカタログは `Assets/SPELs-DIecast/Generated` に固定で、コミットする。
@@ -54,14 +54,14 @@
 4. 複数の EventPort をまとめて注入したい場合は、既存の `ActionEventHub`, `ResourceUpdateEventHub`, `DeckDrawEventHub` のような hub record を使う。
 5. MonoBehaviour が依存解決を受ける場合は `IInjectable` を実装し、`Injection(InjectableResolver resolver)` 内で `resolver.Inject(out value)` または `resolver.GetComponent<T>()` を使う。
 6. Hierarchy 上の Component を登録する場合は、`LifetimeObject.Register(ComponentRegister register)` で `register.ComponentInChild<T>()` を使う。表示上の親変更は `IViewUpdatable.UpdateView(ViewContext)` で行い、元Lifetimeの管理が必要なオブジェクトは注入した `LifetimeOwnership.Track()` に登録する。
-7. Prefab を生成してスコープを作る場合は `ILifetimeSpawner.SpawnConfigure(SpawnerBuilder builder)` で `builder.Register()`（Mold の `MoldMetadata` が持つスコープ型で生成）か `builder.Register(prefab)` を使う。プールするものは `RegisterPooled(max)`。スコープ型は Mold の Inspector で設定し、スコープ型のクラスに `[MoldArgument(typeof(T))]` で引数の型を宣言して Factory の引数と一致させる。シーンに置く Mold（Stage など）は、置いたまま Root の子スコープとして起動する。
+7. Prefab を生成してスコープを作る場合は `ILifetimeSpawner.SpawnConfigure(SpawnerBuilder builder)` で `builder.Register()`（Mold の `MoldMetadata` が持つスコープ型で生成）か `builder.Register(prefab)` を使う。プールの有無は Factory フィールドの型で決める（`Factory<TDelegate>` は使用終了で破棄、`PooledFactory<TDelegate>` はプールへ返却。保持数は `Inject(out f, maxRetained: n)`、既定64）。呼び出しはどちらも `Spawn`。スコープ型は Mold の Inspector で設定し、スコープ型のクラスに `[MoldArgument(typeof(T))]` で引数の型を宣言して Factory の引数と一致させる。シーンに置く Mold（Stage など）は、置いたまま Root の子スコープとして起動する。
 
 ## Lifetime とイベント購読
 
 - `LifetimeObject` はスコープの作成、DI 登録、Injectable への注入、子オブジェクトの有効化を管理する。
 - `Injection`は依存インスタンスの代入だけにする。使用開始はスコープ内の全対象をInjection → Injected → UpdateView → UpdatedView → Subscribe → Subscribed → 表示有効化の順に進める。必要な完了処理は各完了通知の `Subscribe(Action)` で登録する。同期コールバックの例外は開始処理に戻る。必要なインターフェイスだけを実装する。
 - 使用ごとの購読は `Subscribe(SubscriptionContext context)` 内で `.AddTo(context.Lifetime)` に登録する。登録済みの購読を解除してから `Release` を実行する。個体全体の寿命が必要な購読は `AddTo(this)` を使える。
-- `LifecycleEventHub`はRootと各LifetimeObjectに自動登録される。Release要求はRegisterPooledで生成した個体をプールへ返し、それ以外は最終破棄する。Destroy要求は最終破棄、Spawn要求は既存ファクトリーの実行を行う。プールは親スコープとファクトリーごとに分け、空なら新規生成する。詳細は `Docs/Pooling.md` を参照する。
+- `LifecycleEventHub`はRootと各LifetimeObjectに自動登録される。End要求（旧Release要求）は `PooledFactory` で生成した個体をプールへ返し、それ以外は最終破棄する。Destroy要求は最終破棄、Spawn要求は既存ファクトリーの実行を行う。プールは親スコープとファクトリーごとに分け、空なら新規生成する。詳細は `Docs/Pooling.md` を参照する。
 - ActivePoint、BindPoint、EndPoint、resolver.Bindは廃止。詳細と使用例は `Docs/Lifecycle.md` を参照する。
 
 ## C# の波括弧（制御文のネスト）

@@ -5,7 +5,7 @@ using DIecast.Scopes;
 
 namespace DConfig.CardLife
 {
-    // カードは HandVisualizer がスキルごとにプールから生成する。引数は Factory<SkillData, CardBase> と一致させる。
+    // カードは HandVisualizer がスキルごとにプールから生成する。引数は PooledFactory<Func<SkillData, CardBase>> と一致させる。
     [MoldArgument(typeof(SkillData))]
     public class CardLifetime : LifetimeObject
     {

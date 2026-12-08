@@ -14,7 +14,7 @@ namespace AetherAlmachina.Card.Hand
     public class HandVisualizer : HandController, ILifetimeSpawner
     {
         [Mold("SkillCard/CardBase")]
-        Factory<SkillData, CardBase> spawner;
+        PooledFactory<System.Func<SkillData, CardBase>> spawner;
 
         public override void Injection(InjectableResolver resolver)
         {
@@ -23,7 +23,7 @@ namespace AetherAlmachina.Card.Hand
 
         public void SpawnConfigure(SpawnerBuilder builder)
         {
-            builder.RegisterPooled()
+            builder.Register()
                     .Inject(out spawner);
         }
 

@@ -2,20 +2,20 @@
 
 ## 対象と登録
 
-Unity 6000.3のUnityEngine.Pool.ObjectPool<T>を使用する。カードとActPointerをプール対象に変更した。Stage、Player、Enemyなど通常のRegisterによる生成は維持する。Mold属性、事前生成カタログ、明示Buildとの関係はMoldFactories.mdを参照する。
+Unity 6000.3のUnityEngine.Pool.ObjectPool<T>を使用する。カードとActPointerをプール対象にしている。Stage、Player、Enemyなど`Factory<TDelegate>`による生成は、毎回作って使用終了で破棄する。プールするかどうかは、フィールドの型（`Factory<TDelegate>`か`PooledFactory<TDelegate>`）で決まる。どのMoldもプールできる。Mold属性、事前生成カタログ、明示Buildとの関係はMoldFactories.mdを参照する。
 
 ```csharp
 [Mold("SkillCard/CardBase")]
-Factory<SkillData, CardBase> cardFactory;
+PooledFactory<Func<SkillData, CardBase>> cardFactory;
 
 // ILifetimeSpawner.SpawnConfigure内
-builder.RegisterPooled(maxRetained: 64).Inject(out cardFactory);
+builder.Register().Inject(out cardFactory, maxRetained: 64);
 
 // 使用時
 CardBase card = cardFactory.Spawn(skillData);
 ```
 
-RegisterPooledはLifetimeObjectのSpawnConfigureで使用する。スポナーのGameObjectにLifetimePoolコンポーネントを自動付与し、親スコープが管理する。シーンへの手動配置は不要。ActiveCountとInactiveCountは保持中の実個体の数を返す。
+`PooledFactory`は`SpawnConfigure`で`Register().Inject(out factory, maxRetained: n)`として取得する（既定は64）。スポナーのGameObjectにLifetimePoolコンポーネントを自動付与し、親スコープが管理する。シーンへの手動配置は不要。ActiveCountとInactiveCountは保持中の実個体の数を返す。
 
 プールはファクトリーのInjectによる束縛ごとに独立する。プレイヤー間、Friendly/HostileのActPointer間、異なる引数の束縛間で個体や親DIコンテナを混ぜない。
 
@@ -37,8 +37,10 @@ RegisterPooledはLifetimeObjectのSpawnConfigureで使用する。スポナー�
 
 ## 返却
 
+`EndRequest`は「使用を終える」要求で、返却か破棄かは生成側の宣言で決まる。`PooledFactory`で生成した個体は返却され、`Factory`で生成した個体と、シーンに置いたMoldは破棄される。個体は自分がどちらで生成されたかを知らなくてよい。`DestroyRequest`は、プールへ返さず必ず破棄する。
+
 ```csharp
-lifecycle.Release.OnNext(new ReleaseRequest());
+lifecycle.End.OnNext(new EndRequest());
 ```
 
 子スコープの使用終了 → UsageLifetimeのDispose → Release → 非表示 → 引数のdefault化 → Injectionによるフィールド更新 → プールへの返却を行う。返却時はInjectedを通知しないため、初期化や使用開始の購読は再実行しない。例外があれば残りの後始末を試みて、その個体は再使用せず破棄する。
@@ -46,6 +48,25 @@ lifecycle.Release.OnNext(new ReleaseRequest());
 固定サービスの内部状態、任意のゲーム状態、未登録の購読は自動でリセットしない。IReleasableとInjectedのコールバックで扱う。今回対応したカードは選択・ホバー・サイズ・位置・画像をリセットする。ActPointerはTweenを停止し、位置・色・描画順を戻し、次のスキルで再設定する。使用者のEntityが破棄された場合もポインターを返却する。
 
 返却後のMonoBehaviour参照は使用しない。同じ物理個体が別の使用へ貸し出される可能性がある。
+
+## 親がプール対象のときの子
+
+親が返却されるとき、全ての子（貸出中も待機中も）が、親の購読解除と`Release`より先に終了する。子の孫も、子より先に終了する。子の運命は、子を生成したFactoryの宣言で決まる。
+
+| 子の宣言 | 親の返却で | 親の再貸出で |
+| --- | --- | --- |
+| `PooledFactory` | 子のプールへ戻る。購読解除・`Release`・非表示・引数のdefault化まで終える。破棄しない | 親のコードが`Spawn`を呼ぶと、待機中の個体が新しい引数で再利用される |
+| `Factory` | 破棄される。親の子リストからも外れる | 親のコードが`Spawn`を呼ぶと、新しく作られる |
+
+- **再開は手動。** 子を自動で再開する仕組みは無い。親は使用のたびに、必要な子の`Spawn`を呼び直す。
+- 子のプールは、親の物理個体に属する。親が返却されても残り、親が再貸出されると同じプールを使う。親が破棄される（`DestroyRequest`、保持上限の超過、失敗）と、貸出中と待機中の子も破棄される。
+- 親は、返却で子への参照をクリアする。返却後の子の参照は、別の用途へ貸し出される可能性があるので使わない。
+- 親がプール対象かどうかと、子がプール対象かどうかは独立している。頻度が低い子や、再利用のコストが見合わない子は、`Factory`のままでよい。
+- 子の`Release`が失敗した場合、親は返却されず破棄される。
+- 返却済みの子へ、管理用のHubから`EndRequest`・`Spawn`を送っても無視される。`DestroyRequest`は待機中の個体を破棄し、次の取得で作り直される。終了した期間のHubからの要求は、次の使用へ届かない。
+- 子の開始中に親が返却された場合、その子は開始を終えられず、プールへ戻らず破棄される。`Spawn`は例外になる。
+
+検証は`ParentPoolingUnityTests`（SPELs-DIecast側）。
 
 ## 古い処理と最終破棄
 

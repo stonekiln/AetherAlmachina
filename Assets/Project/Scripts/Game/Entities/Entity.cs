@@ -64,7 +64,7 @@ namespace AetherAlmachina.Entities
             Interaction.ResourceUpdate.HP.Response.Where(log => log.Current <= 0).Take(1).Subscribe(_ =>
             {
                 Debug.Log(gameObject.name + "が死亡しました。");
-                lifecycle.Release.OnNext(new());
+                lifecycle.End.OnNext(new());
             }).AddTo(context.Lifetime);
             context.Subscribed.Subscribe(Activate);
         }

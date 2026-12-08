@@ -303,9 +303,10 @@ MonoBehaviour:
   bindings:
   - owner: {fileID: 7292304086174974144}
     fieldName: spawner
-    factoryType: DIecast.Prefabs.Factory`2[[AetherAlmachina.Skill.SkillData, Assembly-CSharp,
-      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.Card.Object.CardBase,
-      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], DIecast.Runtime,
+    factoryType: DIecast.Prefabs.PooledFactory`1[[System.Func`2[[AetherAlmachina.Skill.SkillData,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null],[AetherAlmachina.Card.Object.CardBase,
+      Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib,
+      Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], DIecast.Runtime,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     path: SkillCard/CardBase
     ownerName: HandVisualizer

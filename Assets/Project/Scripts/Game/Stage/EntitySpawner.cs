@@ -27,9 +27,9 @@ namespace AetherAlmachina.Stage
         //友好敵対の基準はプレイヤー
         public record EntityList(StatusAsset[] Friendly, StatusAsset[] Hostile);
         [Mold("EntityObject/PlayerMock")]
-        Factory<StatusAsset, Player> playerFactory;
+        Factory<System.Func<StatusAsset, Player>> playerFactory;
         [Mold("EntityObject/EnemyMock")]
-        Factory<StatusAsset, Enemy> enemyFactory;
+        Factory<System.Func<StatusAsset, Enemy>> enemyFactory;
         EntityList Data;
         StageSettingsAsset settings;
         UsageLifetime targeting;
