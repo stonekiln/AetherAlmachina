@@ -23,7 +23,7 @@ SPEL は `Scopes`、`Prefabs`、`Events`、`Lifetimes` の頭文字です。末�
 | `DIecast.Prefabs.Spawning` | スポナーへ生成情報を注入する内部処理 | `SpawnerInjector` |
 | `DIecast.Events` | 型付きのイベント通信、要求と応答、DI 登録 | `EventObject`、`RequestEvent`、`ResponseEvent`、`EventPort`、`EventExchanger`、`EventExchangerObservable`、`EventHubAttribute`、`BuilderExtensions`、`EventBusExtensions` |
 | `DIecast.Events.Registration` | EventHub の検査と登録計画 | `EventHubMetadata`、`EventHubRegistrationPlan` |
-| `DIecast.Lifetimes` | 使用期間の購読と、使用開始・終了の要求 | `UsageLifetime`、`UsageLifetimeExtensions`、`ViewContext`、`SubscriptionContext`、`IViewUpdatable`、`IUsageSubscriber`、`IReleasable`、`ISubscriberComponent`、`IViewUpdater`、`ISubscribingViewUpdater`、`LifecycleEventHub`、`ReleaseRequest`、`DestroyRequest`、`SpawnRequest` |
+| `DIecast.Lifetimes` | 使用期間の購読と、使用開始・終了の要求 | `UsageLifetime`、`UsageLifetimeExtensions`、`ViewContext`、`SubscriptionContext`、`IViewUpdatable`、`IUsageSubscriber`、`IReleasable`、`ISubscriberComponent`、`IViewUpdater`、`ISubscribingViewUpdater`、`LifecycleEventHub`、`EndRequest`、`DestroyRequest`、`SpawnRequest` |
 | `DIecast.Lifetimes.Lifecycle` | 使用開始・終了を進める内部処理 | `LifecycleRunner`、`LifecycleState`、`LifecycleParticipants` |
 | `DIecast.Lifetimes.Lifecycle.Phases` | 段階ごとの完了通知 | `LifecycleCompletion`、`CompletionPhase` |
 | `DIecast.Lifetimes.Pooling` | 返却と再利用 | `LifetimePool`、`LifetimeArguments` |
