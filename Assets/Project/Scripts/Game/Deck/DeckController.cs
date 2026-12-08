@@ -36,11 +36,13 @@ namespace AetherAlmachina.Deck
         /// カードをドローする
         /// </summary>
         /// <param name="count">カードを引く枚数</param>
-        /// <returns>ドローしたカード</returns>
+        /// <returns>ドローしたカード。山札の残りが足りないときは、残っている枚数だけ返す</returns>
         List<SkillData> Draw(int count)
         {
-            List<SkillData> drawCards = Deck.GetRange(0, count);
-            Deck = Deck.GetRange(count, Deck.Count - count);
+            // 山札切れで例外にしないため、引ける枚数に切り詰める。切れたときの補充ルールは仕様が決まるまで持たない
+            int drawCount = System.Math.Min(count, Deck.Count);
+            List<SkillData> drawCards = Deck.GetRange(0, drawCount);
+            Deck = Deck.GetRange(drawCount, Deck.Count - drawCount);
             return drawCards;
         }
     }
