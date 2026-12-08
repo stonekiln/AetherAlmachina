@@ -462,13 +462,45 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 10, y: 0, z: 0}
---- !u!1001 &929666201
+--- !u!1001 &929666210
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 311002, guid: 5af29961132e4d34b512523bd54e7401, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 929666203}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5af29961132e4d34b512523bd54e7401, type: 3}
+--- !u!4 &929666211 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 311002, guid: 5af29961132e4d34b512523bd54e7401, type: 3}
+  m_PrefabInstance: {fileID: 929666210}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &929666212 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 311004, guid: 5af29961132e4d34b512523bd54e7401, type: 3}
+  m_PrefabInstance: {fileID: 929666210}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
+--- !u!1001 &929666201
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 929666211}
     m_Modifications:
     - target: {fileID: 2119431232545187698, guid: 872dcd92d744d5c41b2be3ad222aa07d, type: 3}
       propertyPath: m_Name
@@ -527,6 +559,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 872dcd92d744d5c41b2be3ad222aa07d, type: 3}
+--- !u!4 &929666203 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2777843008944352279, guid: 872dcd92d744d5c41b2be3ad222aa07d, type: 3}
+  m_PrefabInstance: {fileID: 929666201}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &929666202 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5711032036691750821, guid: 872dcd92d744d5c41b2be3ad222aa07d, type: 3}
@@ -583,8 +620,10 @@ MonoBehaviour:
   scopeTypeName: 
   argumentSlots: []
   placedMolds:
-  - metadata: {fileID: 929666202}
+  - metadata: {fileID: 929666212}
     parent: {fileID: 0}
+  - metadata: {fileID: 929666202}
+    parent: {fileID: 929666212}
   editorComponents:
   - name: UniversalAdditionalLightData
     interfaces: []
@@ -635,4 +674,4 @@ SceneRoots:
   - {fileID: 920131961}
   - {fileID: 326476143}
   - {fileID: 1754117732}
-  - {fileID: 929666201}
+  - {fileID: 929666210}
