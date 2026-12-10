@@ -25,7 +25,7 @@
 
 ## SPELs-DIecast の前提
 
-- SPELs-DIecast は、専用リポジトリ（stonekiln/SPELs-DIecast、`Packages/com.stonekiln.spels-diecast`）の UPM パッケージで、`Packages/manifest.json` に Git URL とタグ（`#0.6.0`）で入れている。実行時は `Runtime`、Editor 拡張は `Editor`。ここには置かれず、読み取り専用の `Library/PackageCache` に展開される。DI + イベント駆動フレームワークである。
+- SPELs-DIecast は、専用リポジトリ（stonekiln/SPELs-DIecast、`Packages/com.stonekiln.spels-diecast`）の UPM パッケージで、`Packages/manifest.json` に OpenUPM（スコープ付きレジストリ）の版番号（`1.0.0`）で入れている。実行時は `Runtime`、Editor 拡張は `Editor`。ここには置かれず、読み取り専用の `Library/PackageCache` に展開される。DI + イベント駆動フレームワークである。
 - SPELs-DIecast は VContainer の DI スコープと R3 のイベントを併用する。
 - SPELs-DIecast 自体のテストは専用リポジトリ（stonekiln/SPELs-DIecast の `Assets/Tests`）にある。ここ（`Assets/Project/Tests`）には、ゲームの型に依存するテストだけを置く。
 - Mold を置くフォルダは `ProjectSettings/SPELs-DIecast.json` の `prefabRoot` で決まる（このプロジェクトは `Assets/Project/DIecastMolds`）。生成物のカタログは `Assets/SPELs-DIecast/Generated` に固定で、コミットする。
@@ -107,5 +107,5 @@ foreach (MonoBehaviour component in metadata.Components)
 5.  原則一つのクラスに対して二つ以上のpublicメソッドを実装してはならない。
 6.  但し第5則より第3則を優先し、複数あっても役割が単一である場合はその限りではない。(特にSPELs-DIecast由来のインターフェイスなど初期化や生成に必ず必要なメソッドは第5則に抵触するメソッドとしてカウントしなくて良い)
 7.  DependencyConfig を変更したら、そのイベントや Component がどの Runtime クラスで注入されるかまで確認する。
-8.  SPELs-DIecast 本体は基盤コードなので、ゲーム機能追加のために安易に変更しない。変更する場合は専用リポジトリ（stonekiln/SPELs-DIecast）で行い、タグを付けたあと、このプロジェクトの `Packages/manifest.json` のタグを上げる。ここの `Library/PackageCache` 内は直接編集しない（再取得で消える）。影響範囲を広めに確認する。
+8.  SPELs-DIecast 本体は基盤コードなので、ゲーム機能追加のために安易に変更しない。変更する場合は専用リポジトリ（stonekiln/SPELs-DIecast）で行い、タグを付けて OpenUPM に公開されたあと、このプロジェクトの `Packages/manifest.json` の版番号を上げる（`Packages/packages-lock.json` の同じ版の項目も合わせる。OpenUPM に載る前は Unity が解決できない）。ここの `Library/PackageCache` 内は直接編集しない（再取得で消える）。影響範囲を広めに確認する。
 9.  コメント、変数名、フォルダ構成のリファクタリングは、Unity の serialized reference や inspector 表示に影響する可能性を考慮する。
