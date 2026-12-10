@@ -14,7 +14,7 @@
 | 4 | `context.UpdatedView` | 全員の描画処理が戻った後に、表示に依存する処理を実行する |
 | 5 | `Subscribe(SubscriptionContext context)` | 使用期間の購読を `.AddTo(context.Lifetime)` で管理する |
 | 6 | `context.Subscribed` | 全員の購読後に初期イベントを送る |
-| 7 | 表示を有効化 | Unityで表示対象がactiveInHierarchyになり、スクリプトもenabledならOnEnableを受ける |
+| 7 | 表示を有効化 | Unityで表示対象がactiveInHierarchyになり、スクリプトもenabledならOnEnableを受ける。新規生成のMoldは非activeで作るため、ここで初めてAwakeも受ける（SPELs 1.1.0）。プールの再利用ではOnEnableだけ |
 
 各契約は任意。注入だけなら `IInjectable`、表示更新だけなら `IViewUpdatable`、購読だけなら `IUsageSubscriber` を使う。注入と購読を行う場合は `ISubscriberComponent`、注入と表示更新を行う場合は `IViewUpdater`、その両方に参加する場合は `ISubscribingViewUpdater` を使う。使用終了時に固有の後始末が必要なクラスには `IReleasable` を個別に追加する。InitializeやActivateは同名のメソッドを定義するだけでは呼ばれない。
 
