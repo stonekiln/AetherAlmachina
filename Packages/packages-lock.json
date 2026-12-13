@@ -10,7 +10,7 @@
       "hash": "24d04125d68719816e24dfb79c60dd97ca396038"
     },
     "com.stonekiln.spels-diecast": {
-      "version": "1.1.1",
+      "version": "1.1.2",
       "depth": 0,
       "source": "registry",
       "dependencies": {
