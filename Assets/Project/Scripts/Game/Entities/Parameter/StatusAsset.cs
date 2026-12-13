@@ -29,7 +29,13 @@ namespace AetherAlmachina.Entities.Parameter
         [StatusTypeRegister(StatusType.HealPower)] float HealPower => 1f;
         [StatusTypeRegister(StatusType.HealingReceived)] float HealingReceived => 1f;
 
-        void OnValidate()
+        // BaseStatus（Dictionary）はシリアライズされず、OnValidate は Editor でしか呼ばれない。
+        // OnEnable だけで足りないのは、Inspector で値を変えたときに作り直す必要があるため。
+        // OnEnable は Editor と Player の両方でアセットのロード時に呼ばれるので、ビルドした Player でも辞書が埋まる。
+        void OnEnable() => RebuildBaseStatus();
+        void OnValidate() => RebuildBaseStatus();
+
+        void RebuildBaseStatus()
         {
             //上記のフィールドとプロパティの属性を読み取って取り扱いやすいデータ構造に変換しておく
             foreach (MemberInfo member in GetType().GetMembers(BindingFlags.Instance | BindingFlags.NonPublic))
