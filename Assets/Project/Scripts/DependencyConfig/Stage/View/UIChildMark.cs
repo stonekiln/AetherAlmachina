@@ -7,7 +7,7 @@ namespace AetherAlmachina.Stage.UI
     public class UIChildMark : MonoBehaviour, IViewUpdater
     {
         PlayerUIRoot destination;
-        LifetimeOwnership ownership;
+        IOwnershipTracker ownership;
 
         public void Injection(InjectableResolver resolver)
         {
