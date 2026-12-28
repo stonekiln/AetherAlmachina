@@ -14,7 +14,7 @@ SPEL は `Scopes`、`Prefabs`、`Events`、`Lifetimes` の頭文字です。末�
 
 | 名前空間 | 役割 | 型 |
 |---|---|---|
-| `DIecast.Scopes` | 個体ごとの DI スコープの構築、依存の注入、所有関係 | `LifetimeObject`、`IInjectable`、`InjectableResolver`、`ContainerInstaller`、`ComponentRegister`、`LifetimeOwnership` |
+| `DIecast.Scopes` | 個体ごとの DI スコープの構築、依存の注入、所有関係 | `LifetimeObject`、`IInjectable`、`InjectableResolver`、`ContainerInstaller`、`ComponentRegister`、`IOwnershipTracker`（`LifetimeOwnership` は非推奨） |
 | `DIecast.Scopes.Roots` | シーンの根になるスコープ（Bootstrap が作る） | `RootLifetimeScope` |
 | `DIecast.Prefabs` | Factory による生成、Mold の指定 | `MoldAttribute`、`Factory<TDelegate>`、`PooledFactory<TDelegate>`、`IMoldFactory`、`ILifetimeSpawner`、`SpawnerBuilder`、`MoldObjects` |
 | `DIecast.Prefabs.Molds` | Prefab に焼き付ける生成情報とシーンの起動処理 | `MoldMetadata`、`FactoryBinding`、`MoldSceneBootstrap` |
