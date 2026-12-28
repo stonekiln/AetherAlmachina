@@ -96,7 +96,7 @@ OnDestroyでは未実行の終了処理を依存先のコンテナが生きて�
 
 ActivePoint/BindPoint/EndPoint、EventPoint、resolver.Bind、ObjectBinder、BinderInChildを削除した。UIChildMark.UpdateViewがPlayerUIRootへTransformを移す。
 
-移動するUIは、注入したLifetimeOwnership.Track(gameObject)へ登録する。これは親変更を行わず、元のLifetimeが表示と破棄を担当する対象だけを保持する。DIの所属はTransformの移動で変更しない。
+移動するUIは、注入したLifetimeOwnership.Track(gameObject)へ登録する。これは親変更を行わず、元のLifetimeが表示と破棄を担当する対象だけを保持する。DIの所属はTransformの移動で変更しない。SPELs-DIecast 1.3.0で`LifetimeOwnership`は非推奨になった（2.0.0で公開をやめる）。新しいコードは`IOwnershipTracker`を注入して`Track`を呼ぶ。`UIChildMark`はまだ旧型を使い、コンパイル時に非推奨の警告が出る。
 
 PlayerUIBinderはPlayerUIRootへ変更し、スクリプトとフォルダの既存GUIDを維持した。UIChildMarkも既存GUIDを維持し、Prefabのクラス識別名だけを更新している。古いBinderフォルダへ新しいファイルを上書きする方法ではなく、削除・移動を含むパッチ全体を適用する。
 
