@@ -174,7 +174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 5
+  format: 6
   components:
   - {fileID: 7272149551582756867}
   - {fileID: 827400521611928410}
@@ -220,6 +220,7 @@ MonoBehaviour:
   - {fileID: 6712184655656457480}
   - {fileID: 2797365066772926578}
   releasables: []
+  autoComponents: 000000000100000016000000180000001a000000
   bindings:
   - owner: {fileID: 6712184655656457480}
     fieldName: spawner
@@ -239,6 +240,7 @@ MonoBehaviour:
       rid: 1001
     assigned: 0
   placedMolds: []
+  rootIsScope: 0
   editorComponents:
   - name: Player
     interfaces:
