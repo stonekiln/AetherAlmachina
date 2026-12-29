@@ -568,7 +568,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 5
+  format: 6
   components:
   - {fileID: 410087042}
   - {fileID: 920131958}
@@ -579,12 +579,14 @@ MonoBehaviour:
   views: []
   subscribers: []
   releasables: []
+  autoComponents: 
   bindings: []
   scopeTypeName: 
   argumentSlots: []
   placedMolds:
   - metadata: {fileID: 929666202}
     parent: {fileID: 0}
+  rootIsScope: 0
   editorComponents:
   - name: UniversalAdditionalLightData
     interfaces: []

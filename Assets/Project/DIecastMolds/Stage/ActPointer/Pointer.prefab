@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37fa24c605a4c759d82ae6b8d36937e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DIecast.Runtime::DIecast.Prefabs.Molds.MoldMetadata
-  format: 5
+  format: 6
   components:
   - {fileID: 1144416734278160276}
   spawners: []
@@ -133,11 +133,13 @@ MonoBehaviour:
   - {fileID: 1144416734278160276}
   releasables:
   - {fileID: 1144416734278160276}
+  autoComponents: 00000000
   bindings: []
   scopeTypeName: DConfig.ActPointerLife.ActPointerLifetime, Assembly-CSharp, Version=0.0.0.0,
     Culture=neutral, PublicKeyToken=null
   argumentSlots: []
   placedMolds: []
+  rootIsScope: 0
   editorComponents:
   - name: PointerController
     interfaces:
