@@ -17,12 +17,13 @@ namespace DIecast.Editor
             using IObjectResolver container = builder.Build();
             ResourceUpdateEventHub events = container.Resolve<ResourceUpdateEventHub>();
             ResourceStatusParameter previous = new();
-            using UsageLifetime first = new();
-            previous.Subscribe(events, first);
-            events.Cost.Request.OnNext(new(5));
-            events.HP.Request.OnNext(new(10));
-            Assert.That((previous.Cost, previous.HitPoint), Is.EqualTo((5, 10)));
-            first.Dispose();
+            using (UsageLifetime first = new())
+            {
+                previous.Subscribe(events, first);
+                events.Cost.Request.OnNext(new(5));
+                events.HP.Request.OnNext(new(10));
+                Assert.That((previous.Cost, previous.HitPoint), Is.EqualTo((5, 10)));
+            }
             ResourceStatusParameter current = new();
             using UsageLifetime second = new();
             current.Subscribe(events, second);

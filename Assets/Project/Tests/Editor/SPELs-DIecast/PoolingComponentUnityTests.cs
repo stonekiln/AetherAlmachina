@@ -10,9 +10,8 @@ using DConfig.EntityLife.Event;
 using DG.Tweening;
 using DIecast.Events;
 using DIecast.Lifetimes.Lifecycle;
-using DIecast.Lifetimes.Pooling;
-using DIecast.Scopes;
 using DIecast.Lifetimes;
+using DIecast.Testing;
 using NUnit.Framework;
 using R3;
 using System;
@@ -49,19 +48,14 @@ namespace DIecast.Editor
                 Image image = imageObject.AddComponent<Image>();
                 CardDesign design = imageObject.AddComponent<CardDesign>();
                 SkillData first = MakeSkill("first", false, null), second = MakeSkill("second", false, null);
-                LifetimeArguments arguments = LifetimeArguments.Create(first);
-                VContainer.ContainerBuilder builder = new();
-                arguments.Register(builder);
-                builder.RegisterEventHub<LifecycleEventHub>();
-                builder.RegisterEventHub<CardActiveEventHub>();
-                builder.RegisterInstance(card); builder.RegisterInstance(selector); builder.RegisterInstance(design);
-                using VContainer.IObjectResolver container = builder.Build();
-                using LifecycleRunner runner = new(new object[] { card, selector, design }, container.Resolve<LifecycleEventHub>(),
-                    () => model.SetActive(true), () => model.SetActive(false), () => UnityEngine.Object.Destroy(model),
-                    returnToPool: () => { }, clearArguments: arguments.Clear);
                 int clicks = 0;
-                using IDisposable observer = container.Resolve<CardActiveEventHub>().Select.Subscribe(_ => clicks++);
-                runner.Run(new InjectableResolver(container));
+                using ComponentTestHost host = new(model, builder =>
+                {
+                    builder.RegisterEventHub<CardActiveEventHub>();
+                    builder.RegisterInstance(card); builder.RegisterInstance(selector); builder.RegisterInstance(design);
+                    builder.RegisterBuildCallback(container => container.Resolve<CardActiveEventHub>().Select.Subscribe(_ => clicks++));
+                });
+                host.Begin(first);
                 Vector2 initialSize = rect.sizeDelta;
                 selector.isSelect = selector.isHover = true;
                 rect.sizeDelta = new(999, 999);
@@ -71,8 +65,7 @@ namespace DIecast.Editor
                 Assert.That(selector.isSelect || selector.isHover, Is.False);
                 Assert.That(rect.sizeDelta, Is.EqualTo(initialSize));
                 Assert.That(image.sprite, Is.Null);
-                arguments.Replace(LifetimeArguments.Create(second));
-                runner.Run(new InjectableResolver(container));
+                host.Begin(second);
                 Assert.That(card.SkillData, Is.SameAs(second));
                 Assert.That(image.sprite, Is.SameAs(second.Icon));
                 selector.isHover = true;
@@ -107,34 +100,25 @@ namespace DIecast.Editor
                 renderer.sortingOrder = 7;
                 PointerController controller = model.AddComponent<PointerController>();
                 RectTransform parent = Make("pointer parent", true).GetComponent<RectTransform>();
-                LifetimeArguments arguments = LifetimeArguments.Create(first, new PointerSpawnerData(parent, Color.red));
-                VContainer.ContainerBuilder builder = new();
-                arguments.Register(builder);
-                builder.RegisterEventHub<LifecycleEventHub>();
-                using VContainer.IObjectResolver container = builder.Build();
-                using LifecycleRunner runner = new(new object[] { controller }, container.Resolve<LifecycleEventHub>(),
-                    () => model.SetActive(true), () => model.SetActive(false), () => UnityEngine.Object.Destroy(model),
-                    returnToPool: () => { }, clearArguments: arguments.Clear);
-                runner.Run(new InjectableResolver(container));
+                using ComponentTestHost host = new(model);
+                host.Begin(first, new PointerSpawnerData(parent, Color.red));
                 Tween oldTween = Get<Tween>(controller, "tween");
                 LifecycleEventHub oldEvents = Get<LifecycleEventHub>(controller, "lifecycle");
                 Assert.That(renderer.sortingOrder, Is.EqualTo(-1));
                 oldEvents.End.OnNext(new());
                 Assert.That(oldTween.IsActive(), Is.False);
                 Assert.That(Get<ActivatedSkillData>(controller, "skillData"), Is.Null);
-                arguments.Replace(LifetimeArguments.Create(second, new PointerSpawnerData(parent, Color.blue)));
-                runner.Run(new InjectableResolver(container));
+                host.Begin(second, new PointerSpawnerData(parent, Color.blue));
                 Assert.That(renderer.sortingOrder, Is.EqualTo(7));
                 Assert.That(renderer.color, Is.EqualTo(Color.blue));
                 oldEvents.End.OnNext(new());
-                Assert.That(runner.State, Is.EqualTo(LifecycleState.Active));
+                Assert.That(host.State, Is.EqualTo(LifecycleState.Active));
                 Get<Tween>(controller, "tween").Complete();
-                Assert.That(runner.State, Is.EqualTo(LifecycleState.Released));
-                arguments.Replace(LifetimeArguments.Create(new ActivatedSkillData(MakeSkill("owner destroyed", true, entity), 1), new PointerSpawnerData(parent, Color.red)));
-                runner.Run(new InjectableResolver(container));
+                Assert.That(host.State, Is.EqualTo(LifecycleState.Released));
+                host.Begin(new ActivatedSkillData(MakeSkill("owner destroyed", true, entity), 1), new PointerSpawnerData(parent, Color.red));
                 UnityEngine.Object.Destroy(entity.gameObject);
                 yield return null;
-                Assert.That(runner.State, Is.EqualTo(LifecycleState.Released));
+                Assert.That(host.State, Is.EqualTo(LifecycleState.Released));
             }
         }
 
